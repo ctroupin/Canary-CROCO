@@ -3,6 +3,100 @@
 
 This document aims to gather the errors encountered during the compilation and execution of the code.
 
+## Error: Rank mismatch between actual argument ...
+
+This error can appear when compiling the Fortran dependencies of the `croco_pytools`.      
+It seems to be due to old Fortran code compiled with newer compiler.
+ 
+### Error log
+
+The error is repeated many times
+
+```bash
+Error: Rank mismatch between actual argument at (1) and actual argument at (2) (scalar and rank-1)
+def_bry_file.F:59:63:
+
+   51 |      &                                                       theta_s)
+      |                                                             2  
+......
+   59 |      &                                                         Cs_r)
+      |                                                               1
+```
+
+### Solution
+
+Editing the file `Makedefs` (located in ) and adding these lines:
+```bash
+export FFLAGS="-fallow-argument-mismatch"
+export FCFLAGS="-fallow-argument-mismatch"
+```
+
+## ImportError: No module named 'h5py'
+
+### Error log
+
+```python
+ImportError: No module named 'h5py', backend not available. Please install 'h5py' into your Python environment.
+```
+### Solution
+
+The issue is mentioned in the CROCO forum (https://forum.croco-ocean.org/t/croco-pytools-new-release-planned-due-to-impact-of-copernicusmarine-latest-release-change-on-env/7556), yet their solution did not work for me.
+
+```bash
+conda install h5py netcdf-fortran netcdf4 python=3.11
+```
+
+## AttributeError: 'GridHolder' object has no attribute 'bicubic'
+
+### Error log
+
+```python
+python make_ini.py ibc_nea_therese.ini
+  Read data type mercator
+Reading CROCO grid: /media/ctroupin/T7Shield/CROCO_FILES/croco_grd_nea.nc
+input prefix is: /media/ctroupin/T7Shield/CROCO_FILES/GLORYS_NEA//GLORYS
+files list is:  ['/media/ctroupin/T7Shield/CROCO_FILES/GLORYS_NEA//GLORYS_Y2026M01.nc']
+  Read sigma grid parameters from [Sigma_Params] :  {'theta_s': 7, 'theta_b': 2, 'N': 32, 'hc': 200}
+-- Get ssh from /media/ctroupin/T7Shield/CROCO_FILES/GLORYS_NEA//GLORYS_Y2026M01.nc
+  Read file(s):  /media/ctroupin/T7Shield/CROCO_FILES/GLORYS_NEA//GLORYS_Y2026M01.nc
+  Input data extracted within  -44.25 _ 0.8333333 
+                              21.083334 _ 51.333332
+  Input data extracted within  -44.25 _ 0.8333333 
+                              21.083334 _ 51.333332
+  Input data extracted within  -44.25 _ 0.8333333 
+                              21.083334 _ 51.333332
+  Interpolate ssh
+Traceback (most recent call last):
+  File "/home/ctroupin/Projects/CROCO-Canary/croco_pytools-v2.0.3/prepro/make_ini.py", line 54, in <module>
+    main()
+  File "/home/ctroupin/Projects/CROCO-Canary/croco_pytools-v2.0.3/prepro/make_ini.py", line 50, in main
+    croco.create_ini()
+  File "/home/ctroupin/Projects/CROCO-Canary/croco_pytools-v2.0.3/prepro/Modules/croco_class.py", line 272, in create_ini
+    self.ini = create_ini(self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ctroupin/Projects/CROCO-Canary/croco_pytools-v2.0.3/prepro/Modules/ibc_tools.py", line 256, in create_ini
+    crocovars, _ = compute_ibc_core(
+                   ^^^^^^^^^^^^^^^^^
+  File "/home/ctroupin/Projects/CROCO-Canary/croco_pytools-v2.0.3/prepro/Modules/ibc_tools.py", line 538, in compute_ibc_core
+    zeta, extrapolator_zeta = interp_horiz(
+                              ^^^^^^^^^^^^^
+  File "/home/ctroupin/Projects/CROCO-Canary/croco_pytools-v2.0.3/prepro/Modules/interp_tools.py", line 102, in interp_horiz
+    tmpvar = val_interpolator.bicubic(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ctroupin/.miniconda3/envs/croco_pyenv/lib/python3.11/site-packages/pyinterp/backends/xarray.py", line 318, in __getattr__
+    return getattr(self._instance, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'GridHolder' object has no attribute 'bicubic'
+```
+
+### Solution
+
+https://forum.croco-ocean.org/t/croco-pytools-update-of-pyinterp-feb-2026/7592
+
+```bash
+conda install conda-forge::pyinterp=2025.8.1
+```
+
 ## MPI: PMI server not found
 
 ### Error log
