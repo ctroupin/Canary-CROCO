@@ -48,6 +48,8 @@ conda install h5py netcdf-fortran netcdf4 python=3.11
 
 ## AttributeError: 'GridHolder' object has no attribute 'bicubic'
 
+`pyinterp.bicubic()` has been deleted, a bicubic interpolation can now be performed using bivariate with method=“bicubic”.
+
 ### Error log
 
 ```python
@@ -91,8 +93,9 @@ AttributeError: 'GridHolder' object has no attribute 'bicubic'
 
 ### Solution
 
-https://forum.croco-ocean.org/t/croco-pytools-update-of-pyinterp-feb-2026/7592
+This was addressed in the CROCO forum: https://forum.croco-ocean.org/t/croco-pytools-update-of-pyinterp-feb-2026/7592
 
+In practice we ran:
 ```bash
 conda install conda-forge::pyinterp=2025.8.1
 ```
