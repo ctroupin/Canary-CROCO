@@ -326,37 +326,41 @@ According to our test, this hasn't a significant change in the run time.
 
 To test the run time we set up an experiment with only 5 time steps, no nesting, and no output file writing. There is still a short delay before the main time stepping, but it can be neglected for a normal run.
 
-| NP_XI | NP_ETA | Time (s)        | Comment  |
-|-------|:------:|-----------------|---|
-| 1     | 1      | 218             |   |
-| 2     | 1      | 103             |   |
-| 1     | 2      | 92              |   |
-| 1     | 4      | 68              |   |
-| 2     | 2      | 49              |   |
-| 4     | 1      | 52              |   |
-| 8     | 1      | 40              |   |
-| 16    | 1      | 36              |   |
-| | | | |   
-| 32    | 1      | 47              |   |
-| 16    | 2      | 36              |   |
-| 8     | 4      | 28              |   |
-| 4     | 8      | > 15 minutes    | Not finished  |
-| 2     | 16     | > 15 minutes    | Not finished  |
-| 1     | 32     | 23              |   |
-| | | | |   
-| 1     | 64     | ???             | Error in the input reading | 
-| 2     | 32     | 26              |   |
-| 4     | 16     | 26              |   |
-| 8     | 8      | 27              |   | 
-| 16    | 4      | 34              |   | 
-| 32    | 2      | 49              |   | 
-| 64    | 1      | 69              |   | 
-| | | | |   
-| 2     | 64     | --              | Error in the input reading |
-| 4     | 32     | 37              |  |
-| 8     | 16     | 42              |  |
-| 16    | 8      | 49              |  |
-| 32    | 4      | 64              |  | 
+| NP_XI | NP_ETA | Time (s) `NIC5` | Time (s) `Lemaitre4`  | Comment  |
+|-------|:------:|-----------------|------------|----------|
+| 1     | 1      | 218             |            |   |
+| 2     | 1      | 103             |            |   |
+| 1     | 2      | 92              |            |   |
+| 1     | 4      | 68              |            |   |
+| 2     | 2      | 49              |            |   |
+| 4     | 1      | 52              |            |   |
+| 8     | 1      | 40              |            |   |
+| 1     | 16     |                 | 24         |   | 
+| 2     | 8      |                 | 26         |   |
+| 4     | 4      |                 | 31         |   |
+| 8     | 2      |                 | 38         |   |
+| 16    | 1      | 36              | 56         |   |
+|       |        |                 |            |   |   
+| 32    | 1      | 47  (48) 42 43  | 67         |   |
+| 16    | 2      | 36  (32)        | 47         |   |
+| 8     | 4      | 28  (26)        | 34         |   |
+| 4     | 8      | > 15 minutes    | 30         | Not finished  |
+| 2     | 16     | > 15 minutes    | 27         | Not finished  |
+| 1     | 32     | 23  (43) 18     | 26         |   |
+|       |        |                 |            |   |   
+| 1     | 64     | ???             | ???        | Error in the input reading | 
+| 2     | 32     | 26  (25) 22     | 53         |   |
+| 4     | 16     | 26  (fail) 25   | 59         |  Reading mask file failed  |
+| 8     | 8      | 27  (28) 29     | 62         |   | 
+| 16    | 4      | 34  (37) 36     | 75         |   | 
+| 32    | 2      | 49   39         | 107        |   | 
+| 64    | 1      | 69  (72)        | 146        |   | 
+|       |        |                 |            |   |   
+| 2     | 64     | --              |            | Error in the input reading |
+| 4     | 32     | 37              |            |  |
+| 8     | 16     | 42              |            |  |
+| 16    | 8      | 49              |            |  |
+| 32    | 4      | 64              |            |  | 
 
 
 ## Result processing
