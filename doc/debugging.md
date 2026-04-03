@@ -95,9 +95,13 @@ AttributeError: 'GridHolder' object has no attribute 'bicubic'
 
 This was addressed in the CROCO forum: https://forum.croco-ocean.org/t/croco-pytools-update-of-pyinterp-feb-2026/7592
 
-In practice we ran:
+In practice to solve the issue we ran:
 ```bash
 conda install conda-forge::pyinterp=2025.8.1
+```
+or
+```bash
+micromamba install conda-forge::pyinterp=2025.8.1
 ```
 
 ## MPI: PMI server not found

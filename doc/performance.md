@@ -23,10 +23,28 @@ We used different AI agents to try to optimise the flags according to `NIC5` car
 
 `-O3 -mcmodel=medium -shared-intel -fno-alias -convert big_endian -i4 -r8 -fp-model precise -align array64byte -ipo -march=znver2 -no-fma -ftz`
 
+The following table details the meaning of your current flags and the recommended improvements for compiling CROCO on the [NIC5 cluster](https://www.ceci-hpc.be/news.html) (CÉCI).
 
+## Option meaning
 
-The `-axSSE4.2,AVX` is suggested by the [CECI documentation](https://support.ceci-hpc.be/doc/UsingSoftwareAndLibraries/CompilingSoftwareFromSources/#with-gcc)
-According to our test, this hasn't a significant change in the run time.
+Adapted from Gemini prompt:
+
+| Flag                    | Category      | Meaning & Function |
+|---|---|---|
+| `-O3`                   | Optimization  | Enables aggressive optimizations, including loop transformations (fusion, blocking) and library-level optimizations. |
+| `-mcmodel=medium`       | Memory        | Allows the program and its data to exceed 2GB. Essential for large oceanographic grids in CROCO. |
+| `-fno-alias`            | Optimization  | Tells the compiler that independent pointers do not point to the same memory location, allowing better vectorization. |
+| `-convert big_endian`   | Compatibility | Ensures unformatted files are read/written in big-endian format, matching standard CROCO data conventions. |
+| `-i4`                   | Type Definition | Sets the default size of INTEGER to 4 bytes. |
+| `-r8`                   | Type Definition | Sets the default size of REAL and COMPLEX to 8 bytes (double precision). |
+| `-fp-model fast=1`      | Floating Point | (Current) Prioritizes speed over strict IEEE compliance. May lead to minor numerical drift. |
+| `-fp-model precise `    | Floating Point | Ensures strict value safety and reproducibility, which is critical for climate/ocean models. |
+| `-ftz`                  | Floating Point | "Flush-to-Zero": Treats very small (denormal) numbers as zero to avoid performance penalties. |
+| `-march=core-avx2`      | Architecture | (Current) Tunes specifically for Intel Haswell/Broadwell CPUs; suboptimal for NIC5's AMD nodes. |
+| `-mavx2`                | Architecture | Enables AVX2 instructions generically, which is compatible and efficient for AMD EPYC Rome. |
+| `-funroll-loops`        | Optimization | Unrolls loops to reduce overhead and improve instruction-level parallelism. |
+| `-ipo`                  | Optimization | Enables Interprocedural Optimization across different source files for better global efficiency. |
+| `-align array64byte`    | Alignment    | Aligns arrays to 64-byte boundaries to match the cache line size of the AMD CPUs on `NIC5`. |
 
 
 ### MPI tiling
