@@ -69,21 +69,21 @@ To test the run time we set up an experiment with only 5 time steps, no nesting,
 | 4     | 4      | 25              | 31         |   |
 | 8     | 2      | 29              | 38         |   |
 | 16    | 1      | 42              | 56         |   |
-|       |        |                 |            |   |   
-| 32    | 1      | 47  (48) 42 43  | 67         |   |
-| 16    | 2      | 36  (32)        | 47         |   |
-| 8     | 4      | 28  (26)        | 34         |   |
-| 4     | 8      | > 15 minutes    | 30         | Not finished  |
+|       |        |                 |            |   |  
+| 1     | 32     | 19              | 26         | __Best configuration__  |
 | 2     | 16     | > 15 minutes    | 27         | Not finished  |
-| 1     | 32     | 19              | 26         |   |
+| 4     | 8      | > 15 minutes    | 30         | Not finished  |
+| 8     | 4      | 26              | 34         |   |
+| 16    | 2      | 32              | 47         |   |
+| 32    | 1      | 43              | 67         |   |
 |       |        |                 |            |   |   
 | 1     | 64     | ???             | ???        | Error in the input reading | 
-| 2     | 32     | 26  (25) 22     | 53         |   |
-| 4     | 16     | 26  (fail) 25   | 59         |  Reading mask file failed  |
-| 8     | 8      | 27  (28) 29     | 62         |   | 
-| 16    | 4      | 34  (37) 36     | 75         |   | 
-| 32    | 2      | 49   39         | 107        |   | 
-| 64    | 1      | 69  (72)        | 146        |   | 
+| 2     | 32     | 22              | 53         |   |
+| 4     | 16     | 25              | 59         | Reading mask file failed  |
+| 8     | 8      | 29              | 62         |   | 
+| 16    | 4      | 36              | 75         |   | 
+| 32    | 2      | 39              | 107        |   | 
+| 64    | 1      | 69              | 146        |   | 
 |       |        |                 |            |   |   
 | 2     | 64     | --              |            | Error in the input reading |
 | 4     | 32     | 37              |            |  |
