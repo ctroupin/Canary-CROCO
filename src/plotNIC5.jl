@@ -5,12 +5,14 @@ using Dates
 using GeoDatasets
 using ColorSchemes
 using Glob
+using GeoJSON
 
 datadir = joinpath(ENV["GLOBALSCRATCH"], "CROCO_FILES")
 casename = "run_nea_hermione"
 casename = "run_nea_hermione_1way"
 casename = "run_nea_hermione_LaPalma"
 # casename = "run_nea_hermione_1way"
+casename = "run_nea_therese"
 
 figdir = joinpath(ENV["GLOBALSCRATCH"], "figures/", casename)
 mkpath(figdir)
@@ -43,6 +45,17 @@ function extract_T(resfile::AbstractString)
         return thedates::Vector{DateTime}, T::Array{Float32, 3}
     end
 end
+
+function add_json_coast(ax, 
+    jsonfile::AbstractString="/scratch/ulg/gher/ctroupin/CROCO_FILES/run_nea_therese/LaPalma_coast2.geojson")
+
+    data = GeoJSON.read(read(jsonfile, String))
+    for contour in data.geometry
+        lines!.(ax, contour, color = :black, linewidth = 0.5) # 
+    end
+    return nothing
+end
+
 
 """
     compute_surf_vorticity(resfile, grdfile)
@@ -117,17 +130,20 @@ lon3, lat3 = load_grid(gridfile3)
 function plot_temp(fig, ax, lon::Matrix{Float64}, lat::Matrix{Float64}, T::Matrix{Float32}, thedate::DateTime, figname::AbstractString)
 
     ax.title = Dates.format(thedate, "yyyy-mm-dd HH:MM:SS")
-    xlims!(ax, -20.0, -9.0)
-    ylims!(ax, 24.0, 33.0)
+    ax.titlesize = 24
+    #xlims!(ax, -20.0, -9.0)
+    #ylims!(ax, 24.0, 33.0)
     ax.xticks = collect(-50.0:2:0.0)
     ax.yticks = collect(20.0:2.0:45.0)
 
     sf = surface!(ax, lon, lat, zeros(size(lon)), color=T,
     colormap = reverse(ColorSchemes.RdYlBu),
-    colorrange = [23.0, 25.],
+    colorrange = [19.25, 20.75],
     shading = NoShading,
-    nan_color = :gray,
+    nan_color = :grey,
     interpolate = false,)
+
+    add_json_coast(ax)
 
     cb = Colorbar(fig[1, 2], sf, label = "T (°C)", labelrotation = 0, height = @lift($(pixelarea(ax.scene)).widths[2]))
     save(figname, fig)
@@ -160,48 +176,49 @@ function plot_vort(fig, ax, lon::Matrix{Float64}, lat::Matrix{Float64}, vort::Ma
     delete!(ax, sf)  
 end
 
-for datafile in avgfilelist3[1:27]
-    @info("Working on file $(datafile)")
+with_theme(theme_dark()) do
+    for datafile in avgfilelist3[20:end]
+        @info("Working on file $(datafile)")
 
-    
+        thedates, T = extract_T(datafile);
+
+        #xlims!(ax, -21., -7.)
+        #ylims!(ax, 23., 32.)
+        #xlims!(ax, -20., -9.)
+        #ylims!(ax, 24., 33.)
+
+        for (ii, dd) in enumerate(thedates)
+
+            @info("Working on date $(dd)")
+            datestring = Dates.format(dd, "yyyymmdd_HHMMSS")
+            @info(datestring)
+
+            figname = joinpath(figdir, "SST_" * datestring * ".png")
+
+            fig = Figure(size=(800, 800))
+            ax = GeoAxis(fig[1, 1], dest = "+proj=merc")
+            #, xgridcolor = :gray, 
+            #xgridwidth = 0.5, xgridstyle = :dash, ygridcolor = :gray, 
+            #ygridwidth = 0.5, ygridstyle = :dash,)
+
+            if casename == "run_nea_hermione_LaPalma"
+                hidedecorations!(ax)
+            end
+            
+            plot_temp(fig, ax, lon3, lat3, T[:,:,ii], dd, figname)
+
+            # sf = surface!(ax, lon1, lat1, zeros(size(lon)), color=T[:,:,ii],
+            # colormap = reverse(ColorSchemes.RdYlBu),
+            # colorrange = [16.0, 23.],
+            # shading = NoShading,
+            # nan_color = :gray,
+            # interpolate = false,)
+
+            # Colorbar(fig[1, 2], sf, label = "T (°C)", labelrotation = 0, height = @lift($(pixelarea(ax.scene)).widths[2]))
+            # save(figname, fig)
 
 
-    #xlims!(ax, -21., -7.)
-    #ylims!(ax, 23., 32.)
-    #xlims!(ax, -20., -9.)
-    #ylims!(ax, 24., 33.)
-
-    for (ii, dd) in enumerate(thedates)
-
-        @info("Working on date $(dd)")
-        datestring = Dates.format(dd, "yyyymmdd_HHMMSS")
-        @info(datestring)
-
-        figname = joinpath(figdir, "SST_" * datestring * ".png")
-
-        fig = Figure(size=(800, 800))
-        ax = GeoAxis(fig[1, 1], dest = "+proj=merc")
-        #, xgridcolor = :gray, 
-        #xgridwidth = 0.5, xgridstyle = :dash, ygridcolor = :gray, 
-        #ygridwidth = 0.5, ygridstyle = :dash,)
-
-        if casename == "run_nea_hermione_LaPalma"
-            hidedecorations!(ax)
         end
-        
-        plot_temp(fig, ax, lon3, lat3, T[:,:,ii], dd, figname)
-
-        # sf = surface!(ax, lon1, lat1, zeros(size(lon)), color=T[:,:,ii],
-        # colormap = reverse(ColorSchemes.RdYlBu),
-        # colorrange = [16.0, 23.],
-        # shading = NoShading,
-        # nan_color = :gray,
-        # interpolate = false,)
-
-        # Colorbar(fig[1, 2], sf, label = "T (°C)", labelrotation = 0, height = @lift($(pixelarea(ax.scene)).widths[2]))
-        # save(figname, fig)
-
-
     end
 end
 

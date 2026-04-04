@@ -25,7 +25,7 @@ We used different AI agents to try to optimise the flags according to `NIC5` car
 
 The following table details the meaning of your current flags and the recommended improvements for compiling CROCO on the [NIC5 cluster](https://www.ceci-hpc.be/news.html) (CÉCI).
 
-## Option meaning
+#### Option meaning
 
 Adapted from Gemini prompt:
 
@@ -46,8 +46,11 @@ Adapted from Gemini prompt:
 | `-ipo`                  | Optimization | Enables Interprocedural Optimization across different source files for better global efficiency. |
 | `-align array64byte`    | Alignment    | Aligns arrays to 64-byte boundaries to match the cache line size of the AMD CPUs on `NIC5`. |
 
+__Notes:__
+1. While `-ipo` was working for a normal compilation, it creates an issue when working with `AGRIF` (`ld: AGRIF/libagrif.a: error adding symbols`). It that case it is better to remove the flag.
+2. `-fp-model precise` is recommended over `-fp-model fast=1` as we care for reproducibility.
 
-### MPI tiling
+## MPI tiling
 
 To test the run time we set up an experiment with only 5 time steps, no nesting, and no output file writing. There is still a short delay before the main time stepping, but it can be neglected for a normal run.
 

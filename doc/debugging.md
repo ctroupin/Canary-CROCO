@@ -31,6 +31,21 @@ export FFLAGS="-fallow-argument-mismatch"
 export FCFLAGS="-fallow-argument-mismatch"
 ```
 
+## ld: AGRIF/libagrif.a: error adding symbols
+
+This error occured while compiling the code with `AGRIF`.
+
+### Error log
+
+```bash
+ld: AGRIF/libagrif.a: error adding symbols: archive has no index; run ranlib to add one
+```
+
+### Solution
+
+The error was due to one of the compilation flag `-ipo`, which is meant to "Enables Interprocedural Optimization across different source files". Removing this flag from `jobcomp` was enough to solve the issue.
+
+
 ## ImportError: No module named 'h5py'
 
 ### Error log
