@@ -226,7 +226,7 @@ end
 # end
 
 with_theme(theme_dark()) do
-    for datafile in avgfilelist2[10:15]
+    for datafile in avgfilelist2[1:end]
         @info("Working on file $(datafile)")
 
         thedates, T = extract_T(datafile);
@@ -239,8 +239,25 @@ with_theme(theme_dark()) do
 
             figname = joinpath(figdir, "SST_" * datestring * "_zoom01.png")
 
-            if isfile(figname)
-                @debug("ok")
+            if isfile(figname) 
+                if filesize(figname) > 0
+                    @debug("ok")
+                else
+                    fig = Figure(size=(800, 600))
+                    ax = GeoAxis(fig[1, 1], dest = "+proj=merc", xgridcolor = :gray,
+                    xgridwidth = 0.5, xgridstyle = :dash, ygridcolor = :gray,
+                    ygridwidth = 0.5, ygridstyle = :dash,)
+
+                    #xlims!(ax, -21., -7.)
+                    #ylims!(ax, 23., 32.)
+                    xlims!(ax, -20., -9.)
+                    ylims!(ax, 24., 33.)
+
+                    plot_temp(fig, ax, lon2, lat2, T[:,:,ii], dd, figname, 17.5, 22.5)
+
+                    empty!(fig)
+                end
+                
             else
                 fig = Figure(size=(800, 600))
                 ax = GeoAxis(fig[1, 1], dest = "+proj=merc", xgridcolor = :gray, 
