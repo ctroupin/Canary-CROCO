@@ -127,7 +127,7 @@ lon3, lat3 = load_grid(gridfile3)
 # lat_landsea = lat_landsea[goodlat]
 # landsea = landsea[goodlon, goodlat];
 
-function plot_temp(fig, ax, lon::Matrix{Float64}, lat::Matrix{Float64}, T::Matrix{Float32}, thedate::DateTime, figname::AbstractString)
+function plot_temp(fig, ax, lon::Matrix{Float64}, lat::Matrix{Float64}, T::Matrix{Float32}, thedate::DateTime, figname::AbstractString, Tmin=19.25, Tmax=20.75)
 
     ax.title = Dates.format(thedate, "yyyy-mm-dd HH:MM:SS")
     ax.titlesize = 24
@@ -138,7 +138,7 @@ function plot_temp(fig, ax, lon::Matrix{Float64}, lat::Matrix{Float64}, T::Matri
 
     sf = surface!(ax, lon, lat, zeros(size(lon)), color=T,
     colormap = reverse(ColorSchemes.RdYlBu),
-    colorrange = [19.25, 20.75],
+    colorrange = [Tmin, Tmax],
     shading = NoShading,
     nan_color = :grey,
     interpolate = false,)
@@ -176,16 +176,60 @@ function plot_vort(fig, ax, lon::Matrix{Float64}, lat::Matrix{Float64}, vort::Ma
     delete!(ax, sf)  
 end
 
+# with_theme(theme_dark()) do
+#     for datafile in avgfilelist3[98]
+#         @info("Working on file $(datafile)")
+
+#         thedates, T = extract_T(datafile);
+
+#         #xlims!(ax, -21., -7.)
+#         #ylims!(ax, 23., 32.)
+#         #xlims!(ax, -20., -9.)
+#         #ylims!(ax, 24., 33.)
+
+#         for (ii, dd) in enumerate(thedates)
+
+#             @info("Working on date $(dd)")
+#             datestring = Dates.format(dd, "yyyymmdd_HHMMSS")
+#             @info(datestring)
+
+#             figname = joinpath(figdir, "SST_" * datestring * ".png")
+
+#             if isfile(figname)
+#                 @info("Fig already created")
+#             else
+
+#                 fig = Figure(size=(800, 800))
+#                 ax = GeoAxis(fig[1, 1], dest = "+proj=merc")
+#                 #, xgridcolor = :gray, 
+#                 #xgridwidth = 0.5, xgridstyle = :dash, ygridcolor = :gray, 
+#                 #ygridwidth = 0.5, ygridstyle = :dash,)
+
+#                 hidedecorations!(ax)
+                            
+#                 plot_temp(fig, ax, lon3, lat3, T[:,:,ii], dd, figname)
+#             end
+
+#             # sf = surface!(ax, lon1, lat1, zeros(size(lon)), color=T[:,:,ii],
+#             # colormap = reverse(ColorSchemes.RdYlBu),
+#             # colorrange = [16.0, 23.],
+#             # shading = NoShading,
+#             # nan_color = :gray,
+#             # interpolate = false,)
+
+#             # Colorbar(fig[1, 2], sf, label = "T (°C)", labelrotation = 0, height = @lift($(pixelarea(ax.scene)).widths[2]))
+#             # save(figname, fig)
+
+
+#         end
+#     end
+# end
+
 with_theme(theme_dark()) do
-    for datafile in avgfilelist3[20:end]
+    for datafile in avgfilelist2[10:15]
         @info("Working on file $(datafile)")
 
         thedates, T = extract_T(datafile);
-
-        #xlims!(ax, -21., -7.)
-        #ylims!(ax, 23., 32.)
-        #xlims!(ax, -20., -9.)
-        #ylims!(ax, 24., 33.)
 
         for (ii, dd) in enumerate(thedates)
 
@@ -193,19 +237,25 @@ with_theme(theme_dark()) do
             datestring = Dates.format(dd, "yyyymmdd_HHMMSS")
             @info(datestring)
 
-            figname = joinpath(figdir, "SST_" * datestring * ".png")
+            figname = joinpath(figdir, "SST_" * datestring * "_zoom01.png")
 
-            fig = Figure(size=(800, 800))
-            ax = GeoAxis(fig[1, 1], dest = "+proj=merc")
-            #, xgridcolor = :gray, 
-            #xgridwidth = 0.5, xgridstyle = :dash, ygridcolor = :gray, 
-            #ygridwidth = 0.5, ygridstyle = :dash,)
+            if isfile(figname)
+                @debug("ok")
+            else
+                fig = Figure(size=(800, 600))
+                ax = GeoAxis(fig[1, 1], dest = "+proj=merc", xgridcolor = :gray, 
+                xgridwidth = 0.5, xgridstyle = :dash, ygridcolor = :gray, 
+                ygridwidth = 0.5, ygridstyle = :dash,)
 
-            if casename == "run_nea_hermione_LaPalma"
-                hidedecorations!(ax)
+                #xlims!(ax, -21., -7.)
+                #ylims!(ax, 23., 32.)
+                xlims!(ax, -20., -9.)
+                ylims!(ax, 24., 33.)
+
+                plot_temp(fig, ax, lon2, lat2, T[:,:,ii], dd, figname, 17.5, 22.5)
+
+                empty!(fig)
             end
-            
-            plot_temp(fig, ax, lon3, lat3, T[:,:,ii], dd, figname)
 
             # sf = surface!(ax, lon1, lat1, zeros(size(lon)), color=T[:,:,ii],
             # colormap = reverse(ColorSchemes.RdYlBu),
@@ -221,42 +271,3 @@ with_theme(theme_dark()) do
         end
     end
 end
-
-# for datafile in avgfilelist2[6:end]
-#     @info("Working on file $(datafile)")
-
-#     thedates, T = extract_T(datafile);
-
-#     fig = Figure(size=(800, 800))
-#     ax = GeoAxis(fig[1, 1], dest = "+proj=merc", xgridcolor = :gray, 
-#     xgridwidth = 0.5, xgridstyle = :dash, ygridcolor = :gray, 
-#     ygridwidth = 0.5, ygridstyle = :dash,)
-
-#     #xlims!(ax, -21., -7.)
-#     #ylims!(ax, 23., 32.)
-#     xlims!(ax, -20., -9.)
-#     ylims!(ax, 24., 33.)
-
-#     for (ii, dd) in enumerate(thedates)
-
-#         @info("Working on date $(dd)")
-#         datestring = Dates.format(dd, "yyyymmdd_HHMMSS")
-#         @info(datestring)
-
-#         figname = joinpath(figdir, "SST_" * datestring * "_nest.png")
-
-#         plot_temp(fig, ax, lon2, lat2, T[:,:,ii], dd, figname)
-
-#         # sf = surface!(ax, lon1, lat1, zeros(size(lon)), color=T[:,:,ii],
-#         # colormap = reverse(ColorSchemes.RdYlBu),
-#         # colorrange = [16.0, 23.],
-#         # shading = NoShading,
-#         # nan_color = :gray,
-#         # interpolate = false,)
-
-#         # Colorbar(fig[1, 2], sf, label = "T (°C)", labelrotation = 0, height = @lift($(pixelarea(ax.scene)).widths[2]))
-#         # save(figname, fig)
-
-
-#     end
-# end
