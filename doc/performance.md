@@ -47,8 +47,9 @@ Adapted from Gemini prompt:
 | `-align array64byte`    | Alignment    | Aligns arrays to 64-byte boundaries to match the cache line size of the AMD CPUs on `NIC5`. |
 
 __Notes:__
-1. While `-ipo` was working for a normal compilation, it creates an issue when working with `AGRIF` (`ld: AGRIF/libagrif.a: error adding symbols`). It that case it is better to remove the flag.
-2. `-fp-model precise` is recommended over `-fp-model fast=1` as we care for reproducibility.
+1. While `-ipo` was working for a normal compilation, it creates an issue when working with `AGRIF` (`ld: AGRIF/libagrif.a: error adding symbols`). It that case it is necessary to remove the flag.
+2. `-fp-model precise` is recommended over `-fp-model fast=1` if one wants to ensure reproducibility.
+3. As we are working with AMD CPU, it's better to avoid standard Intel-specific flags like `-xHost`.
 
 ## MPI tiling
 
@@ -92,7 +93,11 @@ To test the run time we set up an experiment with only 5 time steps, no nesting,
 | 32    | 4      | 64              |            |  | 
 
 
-gfortran with O3 flag
+## Working with `gfortran` 
+
+The compilation is _easier_ since we don't compile the netCDF libraries but just load them.
+
+Results with the `-O3` flag (to be include in the main table)
 
 32  1   → not finished after 5 minutes
 16  2   → not finished after 5 minutes
@@ -100,3 +105,13 @@ gfortran with O3 flag
 4   8   201
 2   16  103
 1   32  51
+
+1   16  58  
+2   8   100
+4   4   161
+8   2   314
+16  1   not finished after 10 minutes!
+
+- Mathematical Libraries: Intel Fortran integrates seamlessly with the Intel Math Kernel Library (MKL), which often outperforms other libraries like FFTW or OpenBLAS for linear algebra and fast Fourier transforms.
+- ifx is significantly slower than ifort for certain complex numerical tasks.
+- gfortran (the GNU compiler) is frequently faster for certain applications or on AMD hardware
