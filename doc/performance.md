@@ -90,3 +90,13 @@ To test the run time we set up an experiment with only 5 time steps, no nesting,
 | 8     | 16     | 42              |            |  |
 | 16    | 8      | 49              |            |  |
 | 32    | 4      | 64              |            |  | 
+
+
+gfortran with O3 flag
+
+32  1   → not finished after 5 minutes
+16  2   → not finished after 5 minutes
+8   4   → not finished after 5 minutes
+4   8   201
+2   16  103
+1   32  51
