@@ -55,63 +55,39 @@ __Notes:__
 
 To test the run time we set up an experiment with only 5 time steps, no nesting, and no output file writing. There is still a short delay before the main time stepping, but it can be neglected for a normal run.
 
-| NP_XI | NP_ETA | Time (s) `NIC5` | Time (s) `Lemaitre4`  | Comment  |
-|-------|:------:|-----------------|------------|----------|
-| 1     | 1      | 218             |            |   |
-| 2     | 1      | 103             |            |   |
-| 1     | 2      | 92              |            |   |
-| 1     | 4      | 68              |            |   |
-| 2     | 2      | 49              |            |   |
-| 4     | 1      | 52              |            |   |
-| 8     | 1      | 40              |            |   |
-|       |        |                 |            |   |   
-| 1     | 16     | 28              | 24         |   | 
-| 2     | 8      | 29              | 26         |   |
-| 4     | 4      | 25              | 31         |   |
-| 8     | 2      | 29              | 38         |   |
-| 16    | 1      | 42              | 56         |   |
-|       |        |                 |            |   |  
-| 1     | 32     | 19              | 26         | __Best configuration__  |
-| 2     | 16     | > 15 minutes    | 27         | Not finished  |
-| 4     | 8      | > 15 minutes    | 30         | Not finished  |
-| 8     | 4      | 26              | 34         |   |
-| 16    | 2      | 32              | 47         |   |
-| 32    | 1      | 43              | 67         |   |
-|       |        |                 |            |   |   
-| 1     | 64     | ???             | ???        | Error in the input reading | 
-| 2     | 32     | 22              | 53         |   |
-| 4     | 16     | 25              | 59         | Reading mask file failed  |
-| 8     | 8      | 29              | 62         |   | 
-| 16    | 4      | 36              | 75         |   | 
-| 32    | 2      | 39              | 107        |   | 
-| 64    | 1      | 69              | 146        |   | 
-|       |        |                 |            |   |   
-| 2     | 64     | --              |            | Error in the input reading |
-| 4     | 32     | 37              |            |  |
-| 8     | 16     | 42              |            |  |
-| 16    | 8      | 49              |            |  |
-| 32    | 4      | 64              |            |  | 
-
-
-## Working with `gfortran` 
-
-The compilation is _easier_ since we don't compile the netCDF libraries but just load them.
-
-Results with the `-O3` flag (to be include in the main table)
-
-32  1   → not finished after 5 minutes
-16  2   → not finished after 5 minutes
-8   4   → not finished after 5 minutes
-4   8   201
-2   16  103
-1   32  51
-
-1   16  58  
-2   8   100
-4   4   161
-8   2   314
-16  1   not finished after 10 minutes!
-
-- Mathematical Libraries: Intel Fortran integrates seamlessly with the Intel Math Kernel Library (MKL), which often outperforms other libraries like FFTW or OpenBLAS for linear algebra and fast Fourier transforms.
-- ifx is significantly slower than ifort for certain complex numerical tasks.
-- gfortran (the GNU compiler) is frequently faster for certain applications or on AMD hardware
+| NP_XI | NP_ETA | Time (s) `NIC5` | Time (s) `NIC5` gfortran      |  Time (s) `Lemaitre4`  | Comment  |
+|-------|:------:|-----------------|        | ------------|----------|
+| 1     | 1      | 218             |        |             |   |
+| 2     | 1      | 103             |        |             |   |
+| 1     | 2      | 92              |        |             |   |
+| 1     | 4      | 68              |        |             |   |
+| 2     | 2      | 49              |        |             |   |
+| 4     | 1      | 52              |        |             |   |
+| 8     | 1      | 40              |        |             |   |
+|       |        |                 |        |             |   |   
+| 1     | 16     | 28              |        |  24         |   | 
+| 2     | 8      | 29              |        |  26         |   |
+| 4     | 4      | 25              |        |  31         |   |
+| 8     | 2      | 29              |        |  38         |   |
+| 16    | 1      | 42              |        |  56         |   |
+|       |        |                 |        |             |   |   
+| 32    | 1      | 47  (48) 42 43  |        |  67         |   |
+| 16    | 2      | 36  (32)        |        |  47         |   |
+| 8     | 4      | 28  (26)        | 183    |  34         |   |
+| 4     | 8      | > 15 minutes    | 105    |  30         | Not finished  |
+| 2     | 16     | > 15 minutes    | 55     |  27         | Not finished  |
+| 1     | 32     | 19              | 35     |  26         |   |
+|       |        |                 |        |             |   |   
+| 1     | 64     | ???             |        |  ???        | Error in the input reading | 
+| 2     | 32     | 26  (25) 22     |        |  53         |   |
+| 4     | 16     | 26  (fail) 25   |        |  59         |  Reading mask file failed  |
+| 8     | 8      | 27  (28) 29     |        |  62         |   | 
+| 16    | 4      | 34  (37) 36     |        |  75         |   | 
+| 32    | 2      | 49   39         |        |  107        |   | 
+| 64    | 1      | 69  (72)        |        |  146        |   | 
+|       |        |                 |        |             |   |   
+| 2     | 64     | --              |        |             | Error in the input reading |
+| 4     | 32     | 37              |        |             |  |
+| 8     | 16     | 42              |        |             |  |
+| 16    | 8      | 49              |        |             |  |
+| 32    | 4      | 64              |        |             |  | 
