@@ -14,6 +14,8 @@ casename = "run_nea_hermione_LaPalma"
 # casename = "run_nea_hermione_1way"
 casename = "run_nc_therese"
 
+utm28n = "+proj=utm +zone=28 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"
+
 figdir = joinpath(ENV["GLOBALSCRATCH"], "figures/", casename)
 mkpath(figdir)
 
@@ -21,6 +23,9 @@ mkpath(figdir)
 gridfile1 = joinpath(datadir, "croco_grd_nea.nc")
 gridfile2 = joinpath(datadir, "croco_grd_nea.nc.1")
 gridfile3 = joinpath(datadir, "croco_grd_nea.nc.2")
+
+# Coastline 
+coastfile = "/scratch/ulg/gher/ctroupin/CROCO_FILES/run_nea_therese/grancanaria.geojson"
 
 # Create list of netCDF file
 avgfilelist1 = Glob.glob("croco_canary_avg*.nc", joinpath(datadir, casename))
@@ -127,29 +132,60 @@ lon3, lat3 = load_grid(gridfile3)
 # lat_landsea = lat_landsea[goodlat]
 # landsea = landsea[goodlon, goodlat];
 
-function plot_temp(fig, ax, lon::Matrix{Float64}, lat::Matrix{Float64}, T::Matrix{Float32}, thedate::DateTime, figname::AbstractString, Tmin=19.25, Tmax=20.75)
+function plot_temp(
+    fig,
+    ax,
+    lon::Matrix{Float64},
+    lat::Matrix{Float64},
+    T::Matrix{Float32},
+    thedate::DateTime;
+    figname::AbstractString = "",
+    Tmin = 19.25,
+    Tmax = 20.75,
+    coastfile::AbstractString = "",
+)
 
     ax.title = Dates.format(thedate, "yyyy-mm-dd HH:MM:SS")
     ax.titlesize = 24
     #xlims!(ax, -20.0, -9.0)
     #ylims!(ax, 24.0, 33.0)
-    ax.xticks = collect(-50.0:2:0.0)
-    ax.yticks = collect(20.0:2.0:45.0)
+    #ax.xticks = collect(-50.0:2:0.0)
+    #ax.yticks = collect(20.0:2.0:45.0)
 
-    sf = surface!(ax, lon, lat, zeros(size(lon)), color=T,
-    colormap = reverse(ColorSchemes.RdYlBu),
-    colorrange = [Tmin, Tmax],
-    shading = NoShading,
-    nan_color = :grey,
-    interpolate = false,)
+    sf = surface!(
+        ax,
+        lon,
+        lat,
+        zeros(size(lon)),
+        color = T,
+        colormap = reverse(ColorSchemes.RdYlBu),
+        colorrange = [Tmin, Tmax],
+        shading = NoShading,
+        nan_color = :grey,
+        interpolate = false,
+    )
 
-    add_json_coast(ax)
+    if length(coastfile) > 0
+        add_json_coast(ax, coastfile)
+    end
 
-    cb = Colorbar(fig[1, 2], sf, label = "T (°C)", labelrotation = 0, height = @lift($(pixelarea(ax.scene)).widths[2]))
-    save(figname, fig)
-    
+    cb = Colorbar(
+        fig[1, 2],
+        sf,
+        label = "T (°C)",
+        labelrotation = 0,
+        height = @lift($(pixelarea(ax.scene)).widths[2])
+    )
+
+    resize_to_layout!(fig)
+
+    if length(figname) > 0
+        save(figname, fig)
+    end
+
     return nothing
 end
+
 
 function plot_vort(fig, ax, lon::Matrix{Float64}, lat::Matrix{Float64}, vort::Matrix{Float32}, thedate::DateTime, figname::AbstractString)
      ax.title = "Relative vorticity\n $(thedate)"
@@ -176,57 +212,70 @@ function plot_vort(fig, ax, lon::Matrix{Float64}, lat::Matrix{Float64}, vort::Ma
     delete!(ax, sf)  
 end
 
-# with_theme(theme_dark()) do
-#     for datafile in avgfilelist3[98]
-#         @info("Working on file $(datafile)")
-
-#         thedates, T = extract_T(datafile);
-
-#         #xlims!(ax, -21., -7.)
-#         #ylims!(ax, 23., 32.)
-#         #xlims!(ax, -20., -9.)
-#         #ylims!(ax, 24., 33.)
-
-#         for (ii, dd) in enumerate(thedates)
-
-#             @info("Working on date $(dd)")
-#             datestring = Dates.format(dd, "yyyymmdd_HHMMSS")
-#             @info(datestring)
-
-#             figname = joinpath(figdir, "SST_" * datestring * ".png")
-
-#             if isfile(figname)
-#                 @info("Fig already created")
-#             else
-
-#                 fig = Figure(size=(800, 800))
-#                 ax = GeoAxis(fig[1, 1], dest = "+proj=merc")
-#                 #, xgridcolor = :gray, 
-#                 #xgridwidth = 0.5, xgridstyle = :dash, ygridcolor = :gray, 
-#                 #ygridwidth = 0.5, ygridstyle = :dash,)
-
-#                 hidedecorations!(ax)
-                            
-#                 plot_temp(fig, ax, lon3, lat3, T[:,:,ii], dd, figname)
-#             end
-
-#             # sf = surface!(ax, lon1, lat1, zeros(size(lon)), color=T[:,:,ii],
-#             # colormap = reverse(ColorSchemes.RdYlBu),
-#             # colorrange = [16.0, 23.],
-#             # shading = NoShading,
-#             # nan_color = :gray,
-#             # interpolate = false,)
-
-#             # Colorbar(fig[1, 2], sf, label = "T (°C)", labelrotation = 0, height = @lift($(pixelarea(ax.scene)).widths[2]))
-#             # save(figname, fig)
-
-
-#         end
-#     end
-# end
-
 with_theme(theme_dark()) do
-    for datafile in avgfilelist2[end:end]
+    for datafile in avgfilelist3[1:10]
+        @info("Working on file $(datafile)")
+
+        thedates, T = extract_T(datafile);
+
+        #xlims!(ax, -21., -7.)
+        #ylims!(ax, 23., 32.)
+        #xlims!(ax, -20., -9.)
+        #ylims!(ax, 24., 33.)
+
+        for (ii, dd) in enumerate(thedates)
+
+            @info("Working on date $(dd)")
+            datestring = Dates.format(dd, "yyyymmdd_HHMMSS")
+            @info(datestring)
+
+            figname = joinpath(figdir, "SST_" * datestring * ".png")
+
+            if isfile(figname)
+                @info("Fig already created")
+            else
+
+                fig = Figure(size=(800, 800))
+                ax = GeoAxis(fig[1, 1], dest = utm28n)
+                #, xgridcolor = :gray, 
+                #xgridwidth = 0.5, xgridstyle = :dash, ygridcolor = :gray, 
+                #ygridwidth = 0.5, ygridstyle = :dash,)
+
+                hidedecorations!(ax)
+                            
+                plot_temp(
+                    fig,
+                    ga,
+                    lon3,
+                    lat3,
+                    T[:, :, ii],
+                    dd,
+                    Tmin = 18.0,
+                    Tmax = 20.75,
+                    coastfile = coastfile,
+                    figname = figname,
+                )
+
+                empty!(fig)
+            end
+
+            # sf = surface!(ax, lon1, lat1, zeros(size(lon)), color=T[:,:,ii],
+            # colormap = reverse(ColorSchemes.RdYlBu),
+            # colorrange = [16.0, 23.],
+            # shading = NoShading,
+            # nan_color = :gray,
+            # interpolate = false,)
+
+            # Colorbar(fig[1, 2], sf, label = "T (°C)", labelrotation = 0, height = @lift($(pixelarea(ax.scene)).widths[2]))
+            # save(figname, fig)
+
+
+        end
+    end
+end
+
+#= with_theme(theme_dark()) do
+    for datafile in avgfilelist2[1:end]
         @info("Working on file $(datafile)")
 
         thedates, T = extract_T(datafile);
@@ -287,4 +336,4 @@ with_theme(theme_dark()) do
 
         end
     end
-end
+end =#
