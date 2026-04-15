@@ -12,7 +12,7 @@ casename = "run_nea_hermione"
 casename = "run_nea_hermione_1way"
 casename = "run_nea_hermione_LaPalma"
 # casename = "run_nea_hermione_1way"
-casename = "run_nea_therese"
+casename = "run_nc_therese"
 
 figdir = joinpath(ENV["GLOBALSCRATCH"], "figures/", casename)
 mkpath(figdir)
@@ -226,7 +226,7 @@ end
 # end
 
 with_theme(theme_dark()) do
-    for datafile in avgfilelist2[1:end]
+    for datafile in avgfilelist2[end:end]
         @info("Working on file $(datafile)")
 
         thedates, T = extract_T(datafile);
@@ -250,10 +250,10 @@ with_theme(theme_dark()) do
 
                     #xlims!(ax, -21., -7.)
                     #ylims!(ax, 23., 32.)
-                    xlims!(ax, -20., -9.)
-                    ylims!(ax, 24., 33.)
+                    #xlims!(ax, -20., -9.)
+                    #ylims!(ax, 24., 33.)
 
-                    plot_temp(fig, ax, lon2, lat2, T[:,:,ii], dd, figname, 17.5, 22.5)
+                    plot_temp(fig, ax, lon2, lat2, T[:,:,ii], dd, figname, 17., 22.)
 
                     empty!(fig)
                 end
@@ -269,7 +269,7 @@ with_theme(theme_dark()) do
                 xlims!(ax, -20., -9.)
                 ylims!(ax, 24., 33.)
 
-                plot_temp(fig, ax, lon2, lat2, T[:,:,ii], dd, figname, 17.5, 22.5)
+                plot_temp(fig, ax, lon2, lat2, T[:,:,ii], dd, figname, 17., 22.)
 
                 empty!(fig)
             end
