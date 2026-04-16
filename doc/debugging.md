@@ -342,3 +342,15 @@ The message is repeated several times. The error code can be -40 or -57.
 ### Solution
 
 It seems it also depends on the tiling.
+
+## free(): invalid pointer
+
+This error occurred while running CROCO on NIC5.
+
+### Error log
+
+```bash
+free(): invalid pointer
+srun: error: nic5-w063: task 31: Aborted (core dumped)
+```
+
