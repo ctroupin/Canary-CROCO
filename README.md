@@ -21,7 +21,8 @@ https://github.com/user-attachments/assets/6e2a5ea0-f959-456b-a4b5-331d060250ec
 ```
 
 ## Region of interest
-The parent grid and the child grid are represented in the following map.
+The parent grid and the child grids are represented in the following map. The first parent grid takes its boundary and initial conditions from GLORYS. 
+Then the Canary Island domain is nested into the first domain. Finally, 2 smaller, finer-resolution domains, centered on La Palma and on Gran Canaria islands, are simulated.
 
 ```geojson
 {
