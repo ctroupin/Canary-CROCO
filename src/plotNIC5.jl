@@ -7,25 +7,28 @@ using ColorSchemes
 using Glob
 using GeoJSON
 
-datadir = joinpath(ENV["GLOBALSCRATCH"], "CROCO_FILES")
+# datadir = joinpath(ENV["GLOBALSCRATCH"], "CROCO_FILES")
+datadir = "/media/ctroupin/My Passport/CROCO_FILES/"
 casename = "run_nea_hermione"
 casename = "run_nea_hermione_1way"
 casename = "run_nea_hermione_LaPalma"
 # casename = "run_nea_hermione_1way"
-casename = "run_nc_therese"
+casename = "run_gc_therese"
 
 utm28n = "+proj=utm +zone=28 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"
 
-figdir = joinpath(ENV["GLOBALSCRATCH"], "figures/", casename)
+# figdir = joinpath(ENV["GLOBALSCRATCH"], "figures/", casename)
+figdir = "/media/ctroupin/My Passport/CROCO_FILES/figures/run_gc_therese"
 mkpath(figdir)
 
 # Read grid from grid files
-gridfile1 = joinpath(datadir, "croco_grd_nea.nc")
-gridfile2 = joinpath(datadir, "croco_grd_nea.nc.1")
-gridfile3 = joinpath(datadir, "croco_grd_nea.nc.2")
+gridfile1 = joinpath(datadir, casename, "croco_grd_nea.nc")
+gridfile2 = joinpath(datadir, casename, "croco_grd_nea.nc.1")
+gridfile3 = joinpath(datadir, casename, "croco_grd_nea.nc.2")
 
 # Coastline 
 coastfile = "/scratch/ulg/gher/ctroupin/CROCO_FILES/run_nea_therese/grancanaria.geojson"
+coastfile = "/media/ctroupin/My Passport/data/Coastline/grancanaria.geojson"
 
 # Create list of netCDF file
 avgfilelist1 = Glob.glob("croco_canary_avg*.nc", joinpath(datadir, casename))
@@ -213,7 +216,7 @@ function plot_vort(fig, ax, lon::Matrix{Float64}, lat::Matrix{Float64}, vort::Ma
 end
 
 with_theme(theme_dark()) do
-    for datafile in avgfilelist3[1:10]
+    for datafile in avgfilelist3[1:1]
         @info("Working on file $(datafile)")
 
         thedates, T = extract_T(datafile);
@@ -245,7 +248,7 @@ with_theme(theme_dark()) do
                             
                 plot_temp(
                     fig,
-                    ga,
+                    ax,
                     lon3,
                     lat3,
                     T[:, :, ii],
