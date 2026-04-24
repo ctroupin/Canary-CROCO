@@ -25,7 +25,7 @@ def_bry_file.F:59:63:
 
 ### Solution
 
-Editing the file `Makedefs` (located in ) and adding these lines:
+Editing the file `Makedefs` (located in `prepro/Modules/tools_fort_routines/`) and adding these lines:
 ```bash
 export FFLAGS="-fallow-argument-mismatch"
 export FCFLAGS="-fallow-argument-mismatch"
@@ -249,7 +249,7 @@ there should be a double dash before `mpi`!!
 
 ## NotImplementedError: LateralFill currently supports only 2D masks.
 
-This message appearq when we try to generate the forcing file using the Python toolbox and apply it on an ECMWF file containing the necessary variables.
+This message appears when we try to generate the forcing file using the Python toolbox and apply it on an ECMWF file containing the necessary variables.
 
 ### Error log
 
