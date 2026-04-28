@@ -56,3 +56,7 @@ Traceback (most recent call last):
 ModuleNotFoundError: No module named 'numpy.lib.array_utils'
 
 ModuleNotFoundError: No module named 'numpy.lib.array_utils'
+
+
+readfortrancode: could not find include file 'netcdf.inc' in . Ignoring.
+

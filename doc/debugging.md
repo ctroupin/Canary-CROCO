@@ -354,3 +354,152 @@ free(): invalid pointer
 srun: error: nic5-w063: task 31: Aborted (core dumped)
 ```
 
+### Solution
+
+Not found yet.
+
+## NF_FWRITE ERROR: nf_put_vara netCDF error code = 122 mynode = 0
+
+This error happened during a run after several corect time steps. 
+
+### Error log
+
+```bash
+WRT_HIS ERROR while writing variable 'hbbl' into history file.
+           Time record:     1   netCDF error code 122    mynode =  31
+
+ NF_FWRITE ERROR: nf_put_vara netCDF error code =  122  mynode =  31
+```
+
+### Solution
+
+It seems that the memory quota was exceeded, hence the variables could not be written to a netCDF file.
+
+
+## WRT_HIS ERROR: Cannot synchronize/close history netCDF file.
+
+Same as before
+
+## Error in opening the compiled module file.  Check INCLUDE paths. 
+
+Error arising when compiling the code with AGRIF option on `Lemaitre4` cluster.
+
+### Error log
+
+```bash
+insert_node_.f(13): error #7002: Error in opening the compiled module file.  Check INCLUDE paths.   [AGRIF_TYPES]
+      use Agrif_Types, only : Agrif_tabvars
+----------^
+insert_node_.f(13): error #6580: Name in only-list does not exist or is not accessible.   [AGRIF_TABVARS]
+      use Agrif_Types, only : Agrif_tabvars
+------------------------------^
+insert_node_.f(139): error #7002: Error in opening the compiled module file.  Check INCLUDE paths.   [AGRIF_TYPES]
+      use Agrif_Types, only : Agrif_tabvars
+----------^
+insert_node_.f(139): error #6580: Name in only-list does not exist or is not accessible.   [AGRIF_TABVARS]
+      use Agrif_Types, only : Agrif_tabvars
+------------------------------^
+insert_node_.f(248): error #7002: Error in opening the compiled module file.  Check INCLUDE paths.   [AGRIF_TYPES]
+      use Agrif_Types, only : Agrif_tabvars
+----------^
+insert_node_.f(248): error #6580: Name in only-list does not exist or is not accessible.   [AGRIF_TABVARS]
+      use Agrif_Types, only : Agrif_tabvars
+------------------------------^
+compilation aborted for insert_node_.f (code 1)
+gmake: *** [Makedefs:17: insert_node.o] Error 1
+```
+
+Before this error there is another one related to the AGRIF module compilation:
+```bash
+AGRIF_FILES/modgrids.F90(3): error #7002: Error in opening the compiled module file.  Check INCLUDE paths.   [AGRIF_TYPES]
+    use Agrif_Types
+--------^
+AGRIF_FILES/modgrids.F90(74): error #6457: This derived type name has not been declared.   [AGRIF_PROC_LIST]
+    type(Agrif_Proc_List)              :: proc_def_list             !< List of procs that will integrate this grid
+---------^
+AGRIF_FILES/modgrids.F90(75): error #6457: This derived type name has not been declared.   [AGRIF_PROC_LIST]
+    type(Agrif_Proc_List)              :: proc_def_in_parent_list   !< List of procs that will integrate this grid (defined as in the parent grid)
+---------^
+AGRIF_FILES/modgrids.F90(76): error #6457: This derived type name has not been declared.   [AGRIF_PROC_LIST]
+    type(Agrif_Proc_List)              :: required_proc_list        !< List of procs that are required for this grid
+---------^
+AGRIF_FILES/modgrids.F90(111): error #6457: This derived type name has not been declared.   [AGRIF_PROC_LIST]
+    type(Agrif_Proc_List) :: proclist
+---------^
+AGRIF_FILES/modgrids.F90(40): error #6457: This derived type name has not been declared.   [AGRIF_VARIABLE]
+    type(Agrif_Variable),   dimension(:), allocatable :: tabvars    !< List of grid variables
+---------^
+AGRIF_FILES/modgrids.F90(41): error #6457: This derived type name has not been declared.   [AGRIF_VARIABLE_C]
+    type(Agrif_Variable_c), dimension(:), allocatable :: tabvars_c  !< List of character grid variables
+---------^
+AGRIF_FILES/modgrids.F90(42): error #6457: This derived type name has not been declared.   [AGRIF_VARIABLE_R]
+    type(Agrif_Variable_r), dimension(:), allocatable :: tabvars_r  !< List of real      grid variables
+---------^
+AGRIF_FILES/modgrids.F90(43): error #6457: This derived type name has not been declared.   [AGRIF_VARIABLE_L]
+    type(Agrif_Variable_l), dimension(:), allocatable :: tabvars_l  !< List of logical   grid variables
+---------^
+AGRIF_FILES/modgrids.F90(44): error #6457: This derived type name has not been declared.   [AGRIF_VARIABLE_I]
+    type(Agrif_Variable_i), dimension(:), allocatable :: tabvars_i  !< List of integer   grid variables
+---------^
+AGRIF_FILES/modgrids.F90(72): error #6457: This derived type name has not been declared.   [AGRIF_RECTANGLE]
+    type(Agrif_Rectangle),  pointer    :: rect_in_parent => NULL()
+---------^
+AGRIF_FILES/modgrids.F90(85): error #6457: This derived type name has not been declared.   [AGRIF_VARIABLES_LIST]
+    type(Agrif_Variables_List), pointer :: variables => NULL()
+---------^
+AGRIF_FILES/modgrids.F90(40): error #6404: This name does not have a type, and must have an explicit type.   [TABVARS]
+    type(Agrif_Variable),   dimension(:), allocatable :: tabvars    !< List of grid variables
+---------------------------------------------------------^
+AGRIF_FILES/modgrids.F90(41): error #6404: This name does not have a type, and must have an explicit type.   [TABVARS_C]
+    type(Agrif_Variable_c), dimension(:), allocatable :: tabvars_c  !< List of character grid variables
+---------------------------------------------------------^
+AGRIF_FILES/modgrids.F90(42): error #6404: This name does not have a type, and must have an explicit type.   [TABVARS_R]
+    type(Agrif_Variable_r), dimension(:), allocatable :: tabvars_r  !< List of real      grid variables
+---------------------------------------------------------^
+AGRIF_FILES/modgrids.F90(43): error #6404: This name does not have a type, and must have an explicit type.   [TABVARS_L]
+    type(Agrif_Variable_l), dimension(:), allocatable :: tabvars_l  !< List of logical   grid variables
+---------------------------------------------------------^
+AGRIF_FILES/modgrids.F90(44): error #6404: This name does not have a type, and must have an explicit type.   [TABVARS_I]
+    type(Agrif_Variable_i), dimension(:), allocatable :: tabvars_i  !< List of integer   grid variables
+---------------------------------------------------------^
+AGRIF_FILES/modgrids.F90(72): error #6404: This name does not have a type, and must have an explicit type.   [RECT_IN_PARENT]
+    type(Agrif_Rectangle),  pointer    :: rect_in_parent => NULL()
+------------------------------------------^
+AGRIF_FILES/modgrids.F90(85): error #6404: This name does not have a type, and must have an explicit type.   [VARIABLES]
+    type(Agrif_Variables_List), pointer :: variables => NULL()
+-------------------------------------------^
+compilation aborted for AGRIF_YOURFILES/modgrids.f90 (code 1)
+```
+
+
+```bash
+$ ifx --version
+ifx (IFX) 2023.2.0 20230721
+Copyright (C) 1985-2023 Intel Corporation. All rights reserved.
+```
+(both for `NIC5` and for `lemaitre4`)
+
+
+
+## make: Circular par_pisces.mod <- par_pisces.o dependency dropped.
+
+
+### Error log
+
+```bash
+make: Circular par_pisces.mod <- par_pisces.o dependency dropped.
+m2c    -o par_pisces.o par_pisces.mod
+make: m2c: Command not found
+make: *** [<builtin>: par_pisces.o] Error 127
+rm par_pisces.mod
+```
+
+icx: error: unknown argument: '-no-prec-div'
+
+
+## UCX  ERROR failed to insert region
+
+[1777320049.865034] [lm4-w003:2341734:0]          rcache.c:887  UCX  ERROR failed to insert region 0x3a35000 [0x3907740..0x39ad940]: Element already exists
+
+corrupted size vs. prev_size
+
