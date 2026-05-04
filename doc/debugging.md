@@ -195,6 +195,22 @@ It seems that the `h` variable cannot be read (even if it present in the netCDF)
 
 Recompile using another tiling (for instance `NP_XI=2` and `NP_ETA=32`)
 
+## Subscript #1 of the array JBUF_SNDE has value...
+
+### Error log
+
+```bash
+forrtl: severe (408): fort: (2): Subscript #1 of the array JBUF_SNDE has value 122 which is greater than the upper bound of 121
+```
+
+### Solution
+
+The error was due to the allocation for AGRIF in files `MessPass2D.F` and `MessPass3D.F`.       
+https://forum.croco-ocean.org/t/agrif-subscript-1-of-the-array-ibuf-snds-has-value/7531
+
+This is now solved in the latest release of CROCO.
+
+
 ## Compilation: warning #5117: Bad # preprocessor line
 
 ### Error log
@@ -373,8 +389,7 @@ WRT_HIS ERROR while writing variable 'hbbl' into history file.
 
 ### Solution
 
-It seems that the memory quota was exceeded, hence the variables could not be written to a netCDF file.
-
+It seems that the memory quota in the cluster was exceeded, hence the variables could not be written to a netCDF file.
 
 ## WRT_HIS ERROR: Cannot synchronize/close history netCDF file.
 
@@ -410,6 +425,7 @@ gmake: *** [Makedefs:17: insert_node.o] Error 1
 ```
 
 Before this error there is another one related to the AGRIF module compilation:
+
 ```bash
 AGRIF_FILES/modgrids.F90(3): error #7002: Error in opening the compiled module file.  Check INCLUDE paths.   [AGRIF_TYPES]
     use Agrif_Types
@@ -471,7 +487,7 @@ AGRIF_FILES/modgrids.F90(85): error #6404: This name does not have a type, and m
 compilation aborted for AGRIF_YOURFILES/modgrids.f90 (code 1)
 ```
 
-
+__Info:__ 
 ```bash
 $ ifx --version
 ifx (IFX) 2023.2.0 20230721
@@ -479,10 +495,7 @@ Copyright (C) 1985-2023 Intel Corporation. All rights reserved.
 ```
 (both for `NIC5` and for `lemaitre4`)
 
-
-
 ## make: Circular par_pisces.mod <- par_pisces.o dependency dropped.
-
 
 ### Error log
 
@@ -494,12 +507,105 @@ make: *** [<builtin>: par_pisces.o] Error 127
 rm par_pisces.mod
 ```
 
-icx: error: unknown argument: '-no-prec-div'
+### Solution
+
+It seems this type of error is due to incomplete directories. I had to start from a clean CROCO installation, then re-use the files (`cppdef.h`, `param.h` and `jobcomp`) to compile the code.
+
+## icx: error: unknown argument: '-no-prec-div'
+
+Not able to reproduce.
 
 
 ## UCX  ERROR failed to insert region
 
+This error occurs when running the code (with AGRIF) on `Lemaitre 4` cluster.
+
+### Error log
+
+```bash
 [1777320049.865034] [lm4-w003:2341734:0]          rcache.c:887  UCX  ERROR failed to insert region 0x3a35000 [0x3907740..0x39ad940]: Element already exists
+```
 
+### Solution
+
+Not able to reproduce.
+
+## corrupted size vs. prev_size
+
+Error obtained when running CROCO in on `Lemaitre 4` cluster.
+
+### Error log
+
+```bash
+forrtl: severe (174): SIGSEGV, segmentation fault occurred
+Image              PC                Routine            Line        Source
+libpthread-2.28.s  000014E7611C8990  Unknown               Unknown  Unknown
+libibverbs.so.1.1  000014E6FCBB7046  ibv_dereg_mr          Unknown  Unknown
+libuct_ib.so.0.0.  000014E6FB244F5E  uct_ib_dereg_mr       Unknown  Unknown
+libuct_ib.so.0.0.  000014E6FB24D5C4  Unknown               Unknown  Unknown
+libuct_ib.so.0.0.  000014E6FB2441A0  Unknown               Unknown  Unknown
+libucs.so.0.0.0    000014E6FB43DA71  ucs_mem_region_de     Unknown  Unknown
+libucs.so.0.0.0    000014E6FB43E8B5  ucs_rcache_create     Unknown  Unknown
+libuct_ib.so.0.0.  000014E6FB244B74  Unknown               Unknown  Unknown
+libuct.so.0.0.0    000014E6FB480195  uct_md_mem_reg        Unknown  Unknown
+libucp.so.0.0.0    000014E6FB4E2249  ucp_mem_rereg_mds     Unknown  Unknown
+libucp.so.0.0.0    000014E6FB4E688D  ucp_request_memor     Unknown  Unknown
+libucp.so.0.0.0    000014E6FB517BBD  Unknown               Unknown  Unknown
+libucp.so.0.0.0    000014E6FB51CEEA  ucp_rndv_receive      Unknown  Unknown
+libucp.so.0.0.0    000014E6FB53019B  ucp_tag_recv_nbx      Unknown  Unknown
+libucp.so.0.0.0    000014E6FB530418  ucp_tag_recv_nb       Unknown  Unknown
+libmlx-fi.so       000014E6FB57CEF8  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   000014E7619A9022  MPI_Irecv             Unknown  Unknown
+libmpifort.so.12.  000014E7633968C0  pmpi_irecv            Unknown  Unknown
+croco              0000000000522F16  Unknown               Unknown  Unknown
+croco              0000000000522149  Unknown               Unknown  Unknown
+croco              0000000000463302  Unknown               Unknown  Unknown
+croco              0000000000462CE7  Unknown               Unknown  Unknown
+croco              000000000046273F  Unknown               Unknown  Unknown
+croco              000000000041B93A  Unknown               Unknown  Unknown
+croco              000000000041B6C4  Unknown               Unknown  Unknown
+croco              000000000040379D  Unknown               Unknown  Unknown
+libc-2.28.so       000014E75F5F97E5  __libc_start_main     Unknown  Unknown
+croco              00000000004036BE  Unknown               Unknown  Unknown
 corrupted size vs. prev_size
+```
 
+### Solution
+
+It seems it is similar to the issue `Subscript #1 of the array JBUF_SNDE has value...` mentionned before.     
+Modifying the allocation in `MessPass2D.F` and `MessPass3D.F` or working with CROCO version 2.1.3 solved the issue.
+
+
+## OBSTRUCTIONS1DV_.f90(386): error #6633
+
+Error obtained while compiling CROCO with AGRIF after making the correction from the previous error and using the following compilation flags:
+```bash
+-O2 -g -traceback -check bounds -mcmodel=medium
+```
+
+### Error log
+
+```bash
+OBSTRUCTIONS1DV_.f90(386): error #6633: The type of the actual argument differs from the type of the dummy argument.   [ARRAY1]
+     &f_tabvars(36)%array1, Agrif_tabvars(35)%array1, Agrif_tabvars(34)%&
+--------------------^
+OBSTRUCTIONS1DV_.f90(386): error #6633: The type of the actual argument differs from the type of the dummy argument.   [ARRAY1]
+     &f_tabvars(36)%array1, Agrif_tabvars(35)%array1, Agrif_tabvars(34)%&
+----------------------------------------------^
+OBSTRUCTIONS1DV_.f90(387): error #6633: The type of the actual argument differs from the type of the dummy argument.   [ARRAY1]
+     &array1, Agrif_tabvars(33)%array1, Agrif_tabvars(32)%array1, Agrif_&
+...
+---------------------------------------------------------------^
+OBSTRUCTIONS1DV_.f90(953): error #6633: The type of the actual argument differs from the type of the dummy argument.   [ARRAY1]
+     &grif_tabvars(30)%array1, Agrif_tabvars_i(276)%iarray0)
+-----------------------^
+OBSTRUCTIONS1DV_.f90(1530): error #6633: The type of the actual argument differs from the type of the dummy argument.   [ARRAY0]
+     &bvars_r(78)%array0, Agrif_tabvars_i(276)%iarray0)
+------------------^
+compilation aborted for OBSTRUCTIONS1DV_.f90 (code 1)
+gmake: *** [Makedefs:33: OBSTRUCTIONS1DV.o] Error 1
+``` 
+
+### Solution
+
+Switching back to the usual compilation flags solved the issue.
