@@ -314,7 +314,7 @@ Various commands that could be useful for the result analysis.
 
 ### Subsetting
 
-Often we only want to have the results at the surface. This can be done by activating the corresponding C
+Often we only want to have the results at the surface. 
  
 ```bash
 module load NCO
@@ -327,6 +327,14 @@ ncks -d time,-1, -d s_rho,-1 croco_canary_avg.00085.nc last_00085.nc
 ncks -d time,-1, -d s_rho,-1 croco_canary_avg.00085.nc.1 last_00085.nc.1
 ```
 
+If we want to only extract the temperature:
+```bash
+ncks -v temp croco_canary_avg.00085.nc temp_croco_canary_avg.00085.nc
+```
+
+```bash
+ncks -v temp -d s_rho,-1 croco_canary_avg.00085.nc.1 ok.nc
+```
 
 ## Create animation
 
