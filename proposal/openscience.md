@@ -1,3 +1,5 @@
+## Open science
+
 One of the strengths of the GHER is the creation of software tools for the analysis of observational oceanographic data, in particular tools focused on the interpolation. Since almost 20 years ago, the source codes of those tools have been distributed through public, centralised version control systems. As of 2026, all the codes developed by the GHER staff are made available via the ULiège Gitlab instance (https://gitlab.uliege.be/groups/gher/) or the group GitHub: https://github.com/gher-uliege/. 
 
 In addition to the code repositories, we also create material dedicated to the user training, for instance the Diva-Workshops projects, which consists of Jupyter notebooks providing examples of how the DIVAnd interpolation tool can be used. 
@@ -21,5 +23,7 @@ Link with the project submitted
 
 Since the project execution is based on an existing, open-source numerical model (CROCO), there will not be specific code to be shared publicly. Nevertheless we will ensure that all the model configurations (parameters, compilation, etc) and the creation of the input files (grid, boundary and initial conditions, forcing) is sufficiently documented so that users can reproduce the simulations in a seamless way. 
 
-## INTERDISCIPLINARY COMPONENT  
 
+Supervision and mentoring activities:
+Mentor to the EMODnet Open Sea Lab Hackathon (4 editions)
+Teaching in OceanHackWeek en español

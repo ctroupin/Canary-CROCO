@@ -72,31 +72,7 @@ Results from the experiments made available in netCDF format adopting existing t
 
 The CROCO code is open source hence it is not necessary to re-publish it, but will publish all the configuation files (param.h, cppdefs.h) in order to ensure the reproduciblity (other researchers can run the same simulation or start from our work to have their own simulations)
 
-# The group
 
-GHER 
-→ part of FOCUS research unit, dedicated to oceanic and freshwater → good context for discussion
-→ long expertise in numerical modelling and process studies 
-→ processing of satellite measurements (in particular SST but not only!) → 
-→ strong involment on the European Scene with projects related to data analysis, data assimilation and open science
-
-Usage of computing resources from the CÉCI → used shared resources 
-Compilation of the code on machine adapted to MPI
-- NIC5: 
-- Lemaitre4: 
-
-GHER lack of expertise in collection of in situ measurementrs but:
-- existing knowledge by other groups and labs in the same research unit
-- collaboration with different research units at the University of Las Palmas de Gran Canaria → cite them
-
-
-Table with projects and assets
-
-Assets                  & Project name  & Objective                                     & 
-Open science + FAIRness & FAIR-EASE     & Deployment of data anaysis tools on the cloud & 
-                        & EMODnet       & Data exchange, data processing                & 
-                        & SeaDataCloud  &                                               & 
-                        & PHIDIAS       & High-performance computing                    & 
 
 
 ## Questions to solve?
@@ -234,3 +210,35 @@ LelloucheJ.-M.GreinerE.Le GalloudecO.GarricG.RegnierC.DrevillonM.et al. (2018). 
 DelandmeterP.van SebilleE. (2019). The Parcels v2.0 Lagrangian framework: new field interpolation schemes. Geosci. Model. Dev.12, 3571–3584. doi: 10.5194/gmd-12-3571-2019
 
 AznarR.SotilloM. G.CailleauS.LorenteP.LevierB.Amo-BaladrónA.et al. (2016). Strengths and weaknesses of the CMEMS forecasted and reanalyzed solutions for the Iberia–Biscay–Ireland (IBI) waters. J. Mar. Syst.159, 1–14. doi: 10.1016/j.jmarsys.2016.02.007
+
+
+
+Dynamique processus dominants
+Amos forcing
+
+Fusion of the different forcing sources (SAR sentinel1 + ERA5)
+
+Results analysis : eddy detection, metrics to assess
+
+IA for diagnostics → metrics
+Test on already existing results → give ‘question’ and see
+
+Oleg Naydenov spill at
+April, 21 2015
+
+
+https://doi.org/10.1016/j.ocemod.2008.02.004  A numerical study of the relative importance of wind and topographic forcing on oceanic eddy shedding by tall, deep water islands
+
+https://doi.org/10.3389/fmars.2023.1068134 Low-level jets drive the summer intra-seasonal variability of the Canary upwelling system
+
+
+A Lagrangian study of the contribution of the Canary coastal upwelling to the nitrogen budget of the open North Atlantic
+
+10.5923/j.geo.20140402.03 
+The Seasonal and Interannual Variability of Moroccan Upwelling
+
+
+
+Puertos del Estado SAMOA system (Spain): High-resolution ROMS-based coastal/port forecasts for Spanish ports (including Canary Islands ports), nested into Copernicus IBI (NEMO). Focused more on coastal/harbor applications than open-ocean basin dynamics.
+
+→ https://www.tandfonline.com/doi/full/10.1080/1755876X.2019.1606765#d1e293
