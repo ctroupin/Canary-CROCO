@@ -314,8 +314,15 @@ Various commands that could be useful for the result analysis.
 
 ### Subsetting
 
-Often we only want to have the results at the surface. 
+Often we only want to have the results at the surface:
+
  
+```bash
+module load NCO
+ncks -d s_rho,-1 croco_canary_avg.nc last_avg.nc 
+```
+ 
+or at the surface for the last time step:
 ```bash
 module load NCO
 ncks -d time,-1, -d s_rho,-1 croco_canary_avg.nc last_avg.nc 
