@@ -4,116 +4,18 @@
 \usepackage{fancyhdr}
 \usepackage{adjustbox}
 \usepackage{multirow}
-\usepackage{eso-pic}
 \usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm]{geometry}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, fit, backgrounds}
-
-\definecolor{cblue}{RGB}{56, 138, 221}
-\definecolor{cpurple}{RGB}{127, 119, 221}
-\definecolor{cteal}{RGB}{29, 158, 117}
-\definecolor{ccoral}{RGB}{216, 90, 48}
-\definecolor{camber}{RGB}{186, 117, 23}
-\definecolor{cgreen}{RGB}{99, 153, 34}
-\definecolor{cgray}{RGB}{136, 135, 128}
-\definecolor{cpink}{RGB}{212, 83, 126}
-
-\fancyhead[R]{\fontsize{10}{12} \selectfont \rule{0pt}{4.5ex}Fonds de la Recherche Scientifique -- FNRS}
+\fancyhead[R]{\fontsize{8}{12} \selectfont Fonds de la recherche scientifique -- FNRS}
 \renewcommand{\headrulewidth}{0pt}
-
-\newcommand\BackgroundPic{
-    \put(0,0){
-    \parbox[b][\paperheight]{\paperwidth}{%
-    \vfill
-    \centering
-    \includegraphics[width=\paperwidth,height=\paperheight]{background.pdf}
-    \vfill
-    }}}
-    
-\tikzset{
-  base node/.style={
-    rectangle, rounded corners=6pt,
-    draw, thick,
-    text centered,
-    font=\small\sffamily,
-    inner sep=6pt,
-    minimum width=3.6cm,
-    minimum height=1.1cm,
-    align=center
-  },
-  core/.style={base node, fill=cblue!15, draw=cblue!70, text=cblue!80!black},
-  model/.style={base node, fill=cpurple!15, draw=cpurple!70, text=cpurple!80!black},
-  atmo/.style={base node, fill=cteal!15, draw=cteal!70, text=cteal!80!black},
-  central/.style={base node, fill=ccoral!15, draw=ccoral!80, text=ccoral!80!black,
-    minimum width=5.2cm, minimum height=1.4cm, font=\normalsize\sffamily\bfseries,
-    line width=1.2pt},
-  extreme/.style={base node, fill=camber!15, draw=camber!70, text=camber!80!black},
-  app green/.style={base node, fill=cgreen!15, draw=cgreen!70, text=cgreen!80!black},
-  app teal/.style={base node, fill=cteal!15, draw=cteal!70, text=cteal!80!black},
-  app blue/.style={base node, fill=cblue!15, draw=cblue!70, text=cblue!80!black},
-  app gray/.style={base node, fill=cgray!15, draw=cgray!70, text=cgray!70!black},
-  app pink/.style={base node, fill=cpink!15, draw=cpink!70, text=cpink!80!black},
-  arrow/.style={-{Stealth[length=5pt]}, thick, gray!60},
-  section label/.style={font=\footnotesize\sffamily\itshape, text=gray!70},
-}
-
 \begin{document}
-%\AddToShipoutPicture*{\BackgroundPic}
 \pagestyle{fancy}
-\pagenumbering{gobble}
-
-\begin{table}[t!]
-\footnotesize
+\begin{table}[t]
 \begin{tabular}{|c|c|c|}
 \hline
-\multirow{2}{*}{\fontsize{14}{12} \selectfont\bf INTERDISCIPLINARY COMPONENT\hspace{1ex}}  & \bf \rule[-1ex]{0pt}{4ex} Instrument	& \bf e-space number	\\
-\cline{2-3}
-							& \rule[-1ex]{0pt}{4ex} PDR			& 				\\
+\multirow{2}{*}{INTERDISCIPLINARY COMPONENT}  & Instrument		& e-space number	\\
+\hline
+							& PDR			& 				\\
 \hline
 \end{tabular}
 \end{table}
-\noindent\underline{\bf{{\fontsize{14}{12} \selectfont D}ESCRIPTION OF THE INTERDISCIPLINARY COMPONENT OF THE PROJECT}}
-
-
-\begin{tikzpicture}[node distance=0.8cm and 0.5cm]
-
-%% ── Core discipline nodes (top row) ──────────────────────────────────────────
-\node[core] (phys) {Physical oceanography \\ {\footnotesize\color{cblue!60!black} Small-scale processes \& validation}};
-
-\node[model, right=1.2cm of phys] (num) {Numerical modelling \\ {\footnotesize\color{cpurple!60!black} High-resolution simulations}};
-
-\node[atmo, right=1.2cm of num] (atmo) {Atmospheric science \\ {\footnotesize\color{cteal!60!black} Wind forcing, climate change}};
-
-%% ── Central node ──────────────────────────────────────────────────────────────
-\node[central, below=1.4cm of num] (centre) {Numerical simulation \\ of ocean physics};
-
-%% ── Extreme events node (left of centre) ─────────────────────────────────────
-%\node[extreme, left=1.2cm of centre] (extreme) {Extreme weather \\ {\footnotesize\color{camber!60!black} Therese, Hermine, Delta\ldots}};
-
-%% ── Downstream application nodes (bottom row) ────────────────────────────────
-\node[app green, below=4cm of phys] (bio) {Biogeochemistry \\ {\footnotesize\color{cgreen!60!black} Trichodesmium blooms}};
-
-//\node[app teal, right=0.5cm of bio] (marbio) {Marine biology \\ {\footnotesize\color{cteal!60!black} Larval dispersal tracking}};
-
-\node[app blue, right=0.5cm of bio] (env) {Environmental science \\ {\footnotesize\color{cblue!60!black} Microplastics, pollutants}};
-
-\node[app gray, right=0.5cm of env] (ops) {Applied operations \\ {\footnotesize\color{cgray!60!black} Search \& rescue}};
-
-\node[app pink, right=0.5cm of ops] (volc) {Volcanology \\ {\footnotesize\color{cpink!60!black} El Hierro, La Palma}};
-
-%% ── Arrows: core disciplines → centre ────────────────────────────────────────
-\draw[arrow] (phys.south) -- (centre.north west);
-\draw[arrow] (num.south)  -- (centre.north);
-\draw[arrow] (atmo.south) -- (centre.north east);
-
-%% ── Arrows: centre → applications ───────────────────────────────────────────
-\draw[arrow] (centre.south) -- (bio.north east);
-\draw[arrow] (centre.south) -- (marbio.north);
-\draw[arrow] (centre.south) -- (env.north);
-\draw[arrow] (centre.south) -- (ops.north);
-\draw[arrow] (centre.south) -- (volc.north west);
-
-\end{tikzpicture}
-
-
 \end{document}

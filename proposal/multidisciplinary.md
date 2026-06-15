@@ -1,26 +1,19 @@
-Numerical modelling
-Climate science
-Air-sea interactions
-Meteorology
-Fisheries: the upwelling 
-Biology: Trichodesmium erythraeum blooms  (cyanobacteria)
-Finite-element model at the scale of a beach or a bay
-Search and rescue activities?
-Impact of volcanic eruptions (underwater like near El Hierro in 2011 - 2012 or on land in La Palma in 2021) on the ocean 
 Fisheries (https://www.sciencedirect.com/science/article/pii/S2211464520300956) 
 Larvae Transport
 
 
-By essence, the study of oceanographic processes using numerical simulations is multidisciplinar since it comes at the crossroad of physical oceanography and numerical modelling. A solid foundation of physical oceanography is critical to ensure that the results obtained through the numerical models are realitic, i.e., they did not exhibit artificial structures such as anormaly high temperature or too strong currents.
+By essence, the study of oceanographic processes using numerical simulations is multidisciplinar since it comes at the crossroad of physical oceanography and numerical modelling. A solid foundation of physical oceanography is critical to ensure that the results obtained through the numerical models are realistic, i.e., the simulated oceanic structures and the variable ranges (temperature, salinity, velocity) are in agreement with existing models and relatively close to observational data.
 
-The scientific question is inherently multidisciplinar as it involves a wide range of disciplines, not only for within the project execution, but also in the downstream applications.
+The most obvious interaction is between oceanography and atmospheric science: 
+1. the numerical model requires the forcing at the air-sea interface (wind, solar radiation, precipitations, ....). The change of these forcing fields on the climatological scale is also to be addressed in the project. Finally, extreme meteorological events are 
+2. the atmosphere itself is influenced by the water properties, for instance the sea surface temperature and its fronts act on the wind speed and direction though the modification of the boundary layer.
 
-Multidisciplinarity in the project: the main project focus is on the influence of the wind on the ocean properties at different spatial and temporal scales, with a secondary focus on the effect of climate change and the occurence of extreme weather events such as tropical storm Therese (March 2026), Hermine (September 2022), or Delta (November 2005).
 
-Numerous downstream applications can be created once the numerical model has been setup and validated:
-- coupling with a biogeochemical model, which would allow us to study specific processes such as the Trichodesmium erythraeum blooms 
-- particle tracking to simulate the trajectories of larve, microplastics, organic matter or pollutants, or even to perform search and rescue operations
-- impact of volcanic eruptions (underwater like near El Hierro in 2011 - 2012 or on land in La Palma in 2021) on the ocean 
+Numerous downstream applications can be created once the numerical simulations have been setup and their results validated:
+- coupling with a biogeochemical model, which would allow us to study specific processes such as the Trichodesmium erythraeum blooms (themselves having indirect consequences to tourist activities) or to relate the results to fisheries.
+- particle tracking to simulate the trajectories of larvae, micro-plastics, organic matter or pollutants, or even to perform search and rescue operations;
+- impact of volcanic eruptions (underwater like near El Hierro in 2011 - 2012 or on land in La Palma in 2021) on the ocean;
+- providing the boundary conditions for a with a fine-scale, finite-element models covering smaller zones such as bays or harbors.
 
 
 

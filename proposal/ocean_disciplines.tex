@@ -42,33 +42,28 @@
 \begin{tikzpicture}[node distance=0.8cm and 0.5cm]
 
 %% ── Core discipline nodes (top row) ──────────────────────────────────────────
-\node[core] (phys) {Physical oceanography \\ {\footnotesize\color{cblue!60!black} Ocean realism \& validation}};
-
-\node[model, right=1.2cm of phys] (num) {Numerical modelling \\ {\footnotesize\color{cpurple!60!black} High-resolution simulations}};
-
-\node[atmo, right=1.2cm of num] (atmo) {Atmospheric science \\ {\footnotesize\color{cteal!60!black} Wind forcing, climate change}};
+\node[core] (phys) {Physical oceanography \\ {\footnotesize\color{cblue!60!black} Ocean processes}};
+\node[model, right=1.2cm of phys] (num) {Numerical modelling \\ {\footnotesize\color{cpurple!60!black} Simulations, nesting}};
+\node[atmo, right=1.2cm of num] (atmo) {Atmospheric science \\ {\footnotesize\color{cteal!60!black} Wind, climate change, extreme events}};
 
 %% ── Section label ─────────────────────────────────────────────────────────────
 \node[section label, above=0.25cm of num] {Core disciplines};
 
 %% ── Central node ──────────────────────────────────────────────────────────────
-\node[central, below=1.4cm of num] (centre) {Numerical simulation \\ of ocean physics};
-
-%% ── Extreme events node (left of centre) ─────────────────────────────────────
-\node[extreme, left=1.2cm of centre] (extreme) {Extreme weather \\ {\footnotesize\color{camber!60!black} Therese, Hermine, Delta\ldots}};
-
-\node[section label, above=0.2cm of extreme] {Extreme events};
+\node[central, below=1.4cm of num] (centre) {Numerical simulations\\with CROCO};
 
 %% ── Downstream application nodes (bottom row) ────────────────────────────────
-\node[app green, below=1.8cm of phys] (bio) {Biogeochemistry \\ {\footnotesize\color{cgreen!60!black} Trichodesmium blooms}};
 
-\node[app teal, right=0.5cm of bio] (marbio) {Marine biology \\ {\footnotesize\color{cteal!60!black} Larval dispersal tracking}};
+\node[app blue, below=1.5cm of centre] (env) {Environmental science \\ {\footnotesize\color{cblue!60!black} Microplastics, pollutants}};
+\node[app green, left=0.5cm of env] (bio) {Biogeochemistry \\ {\footnotesize\color{cgreen!60!black} Trichodesmium blooms}};
 
-\node[app blue, right=0.5cm of marbio] (env) {Environmental science \\ {\footnotesize\color{cblue!60!black} Microplastics, pollutants}};
+%\node[app teal, right=0.5cm of bio] (marbio) {Marine biology \\ {\footnotesize\color{cteal!60!black} Larval dispersal tracking}};
+
+
 
 \node[app gray, right=0.5cm of env] (ops) {Applied operations \\ {\footnotesize\color{cgray!60!black} Search \& rescue}};
 
-\node[app pink, right=0.5cm of ops] (volc) {Volcanology \\ {\footnotesize\color{cpink!60!black} El Hierro, La Palma}};
+%\node[app pink, right=0.5cm of ops] (volc) {Volcanology \\ {\footnotesize\color{cpink!60!black} El Hierro, La Palma}};
 
 \node[section label, below=0.2cm of env] {Downstream applications};
 
@@ -77,15 +72,13 @@
 \draw[arrow] (num.south)  -- (centre.north);
 \draw[arrow] (atmo.south) -- (centre.north east);
 
-%% ── Arrow: extreme events → centre ──────────────────────────────────────────
-\draw[arrow] (extreme.east) -- (centre.west);
 
 %% ── Arrows: centre → applications ───────────────────────────────────────────
-\draw[arrow] (centre.south) -- (bio.north east);
-\draw[arrow] (centre.south) -- (marbio.north);
+\draw[arrow] (centre.south) -- (bio.north);
+%\draw[arrow] (centre.south) -- (marbio.north);
 \draw[arrow] (centre.south) -- (env.north);
 \draw[arrow] (centre.south) -- (ops.north);
-\draw[arrow] (centre.south) -- (volc.north west);
+%\draw[arrow] (centre.south) -- (volc.north west);
 
 \end{tikzpicture}
 \end{document}
