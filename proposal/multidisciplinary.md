@@ -17,27 +17,10 @@ The scientific question is inherently multidisciplinar as it involves a wide ran
 
 Multidisciplinarity in the project: the main project focus is on the influence of the wind on the ocean properties at different spatial and temporal scales, with a secondary focus on the effect of climate change and the occurence of extreme weather events such as tropical storm Therese (March 2026), Hermine (September 2022), or Delta (November 2005).
 
-Applications: once the numerical model is setup and validated, several downstream applications can be created:
+Numerous downstream applications can be created once the numerical model has been setup and validated:
 - coupling with a biogeochemical model, which would allow us to study specific processes such as the Trichodesmium erythraeum blooms 
 - particle tracking to simulate the trajectories of larve, microplastics, organic matter or pollutants, or even to perform search and rescue operations
 - impact of volcanic eruptions (underwater like near El Hierro in 2011 - 2012 or on land in La Palma in 2021) on the ocean 
 
 
 
-\node[discipline=orange, above right=1.8cm and 3.6cm of ocean] (climate) {
-  \\[2pt]
-  {\small\normalfont\itshape Scenarios \& projections}
-};
-
-\node[discipline=green!70!black, below right=1.8cm and 3.6cm of ocean] (fisheries) {
-   biology\\[2pt]
-  {\small\normalfont\itshape Species \& habitat dynamics}
-};
-
-\node[discipline=red!70!orange, below left=1.8cm and 3.6cm of ocean] (airsea) {
-  \\[2pt]
-  {\small\normalfont\itshape Heat, momentum \& gas fluxes}
-};
-
-\node[discipline=blue!70!cyan, above left=1.8cm and 3.6cm of ocean] (meteo) {
-  \\[2pt]
