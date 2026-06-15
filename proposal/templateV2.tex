@@ -6,10 +6,11 @@
 \usepackage{multirow}
 \usepackage{colortbl}
 \usepackage[table]{xcolor}
-\usepackage{eso-pic}
+\usepackage[grid]{eso-pic}
 \usepackage{graphicx}
 \usepackage{parskip}
-
+\usepackage{soul}
+\setul{}{4pt}
 
 \setmainfont{ARIAL}[
   Path           = //home/ctroupin/.fonts/,   % optional: explicit path
@@ -56,10 +57,10 @@
 \AtBeginDocument{\globalcolor{green}}
 \begin{document}
 \AddToShipoutPicture*{\BackgroundPic}
-\renewcommand{\arraystretch}{1.6}
+\renewcommand{\arraystretch}{1.65}
 
 \noindent
-\begin{tabular}{|p{9.2cm}|p{3.0cm}|p{3.0cm}|}
+\begin{tabular}{|p{9.2cm}|p{2.6cm}|p{3.0cm}|}
   \hline
   \multirow{2}{9.2cm}{\centering\fontsize{14}{17}\selectfont\textbf{INTERDISCIPLINARY COMPONENT}}
     & \centering\fontsize{10}{12}\selectfont\textbf{Instrument}
@@ -69,9 +70,9 @@
   \hline
 \end{tabular}
 
-\vspace{1em}
+\vspace{0.8em}
 
-{\fontsize{14.5}{17}\selectfont\textbf{\underline{\fakesc{Description of the interdisciplinary component of the project}}}}
+{\fontsize{14.5}{17}\selectfont{\textbf{\ul{\fakesc{Description of the interdisciplinary component of the project}}}}}
 \vspace{1em}
 
 
