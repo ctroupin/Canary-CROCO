@@ -6,12 +6,14 @@
 \usepackage{multirow}
 \usepackage{colortbl}
 \usepackage[table]{xcolor}
-\usepackage[grid]{eso-pic}
+%\usepackage[grid]{eso-pic}
+\usepackage{eso-pic}
 \usepackage{graphicx}
 \usepackage{parskip}
 \usepackage{soul}
-\setul{}{4pt}
+\setul{}{2pt}
 
+% Set main font as Arial
 \setmainfont{ARIAL}[
   Path           = //home/ctroupin/.fonts/,   % optional: explicit path
   Extension      = .TTF,
@@ -20,13 +22,14 @@
   ItalicFont     = *I,
   BoldItalicFont = *BI
 ]
+
+% Ensure margins are correct
 \usepackage[a4paper,left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm,headsep=0.3cm,footskip=0.8cm]{geometry}
 
+% Trick fo
 \newcommand{\fakesc}[1]{{\addfontfeatures{Scale=0.8}\MakeUppercase{#1}}}
 
-
-
-% ── Headers / footers ────────────────────────────────────────────────────────
+% Configure header
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -72,7 +75,7 @@
 
 \vspace{0.8em}
 
-{\fontsize{14.5}{17}\selectfont{\textbf{\ul{\fakesc{Description of the interdisciplinary component of the project}}}}}
+{\fontsize{11.5}{17}\selectfont{\textbf{\ul{DESCRIPTION OF THE INTERDISCIPLINARY COMPONENT OF THE PROJECT}}}}
 \vspace{1em}
 
 
