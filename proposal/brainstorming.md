@@ -27,7 +27,7 @@
 ## Implementation
 
 1. Model implementation in the past → validation for periods where we have more data than now 
-2. Simulations of 3 specific events: Delta (2005), Hermine (2021) and Therese (2026)
+2. Simulations of 3 specific events: Delta (2005), Hermine (2022) and Therese (2026)
 3. Sensitivity experiments → what happens if the wind direction is modified (angle with respect to the islands etc)
 4. Simulations with climate scenarios → need to dig much deeper for this part
 

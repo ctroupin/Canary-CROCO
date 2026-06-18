@@ -1,0 +1,151 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{fontspec}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage[table]{xcolor}
+%\usepackage[grid]{eso-pic}
+\usepackage{eso-pic}
+\usepackage{graphicx}
+\usepackage{parskip}
+%\usepackage{soul}
+\usepackage[normalem]{ulem}
+\usepackage{titlesec}
+\usepackage{url}
+\usepackage[colorlinks,urlcolor=blue,citecolor=blue]{hyperref} 
+\usepackage{natbib}
+\bibliographystyle{plainnat}
+
+\DeclareUrlCommand\doi{DOI:~\def\UrlLeft##1\UrlRight{\nobreakspace\href{http://dx.doi.org/##1}{##1}}\urlstyle{sf}}
+
+%\setul{}{1.5pt}
+
+% Set main font as Arial
+\setmainfont{ARIAL}[
+  Path           = //home/ctroupin/.fonts/,   % optional: explicit path
+  Extension      = .TTF,
+  UprightFont    = *,
+  BoldFont       = *BD,
+  ItalicFont     = *I,
+  BoldItalicFont = *BI
+]
+
+% Ensure margins are correct
+\usepackage[a4paper,left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm,headsep=0.3cm,footskip=0.8cm]{geometry}
+
+\titleformat{\section}
+  {\bf\fontsize{11.5}{12}\selectfont}
+  {\thesection}
+  {1em}
+  {\uline}
+
+\titleformat{\subsection}
+  {\bf\fontsize{11.5}{12}\selectfont}
+  {\thesubsection}
+  {1em}
+  {\uline}
+  
+
+% Configure header
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\fontsize{10}{12}\selectfont Fonds de la Recherche Scientifique – FNRS}
+
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+  
+
+\begin{document}
+\setlength{\ULthickness}{2.5pt}
+
+\renewcommand{\arraystretch}{1.65}
+
+\noindent
+\begin{tabular}{|p{9.2cm}|p{2.6cm}|p{3.0cm}|}
+  \hline
+  \multirow{2}{9.2cm}{\centering\fontsize{14}{17}\selectfont\textbf{RESEARCH PROJECT}}
+    & \centering\fontsize{10}{12}\selectfont\textbf{Instrument}
+    & \centering\arraybackslash\fontsize{10}{12}\selectfont\textbf{e-space number} \\
+  \cline{2-3}
+    & &  \\
+  \hline
+\end{tabular}
+
+Note: should not exceed 8 pages in total
+
+\section{REPORT ON PAST RESEARCH}
+
+Since its creation, the GHER has developed strong expertise in numerical hydrodynamical modelling. Initial work focused on the Mediterranean Sea, subsequently expanding to other regions of scientific interest, including the North Sea, the Black Sea, and the Canary Current upwelling system.
+
+Research on the Canary Current system led to particularly significant outputs. A doctoral thesis (\textit{Study of the Cape Ghir upwelling filament using variational data analysis and regional numerical model}, C. Troupin, \url{https://hdl.handle.net/2268/105400}), investigated the dynamics of coastal upwelling filaments through the combined use of variational data interpolation techniques (DIVA software) and regional ocean modelling (ROMS model). This work, complemented by several peer-reviewed publications (listed "Significant publications"), demonstrated the group's capacity to combine observational data and high-resolution, numerical simulations in complex oceanographic settings.
+
+The group's research also encompass the analysis and spatial interpolation of observational data (both in situ and remotely-sensed). A key driver of this evolution has been active participation in European research initiatives, which have enabled the group to develop recognised expertise and to build a wide international collaboration network. Examples of projects include initiatives such as SeaDataNet, EMODnet, and the Copernicus Marine Service.
+
+This knowledge of observational data analysis is particularly valuable for the validation of the numerical simulation results.
+
+\section{DESCRIPTION OF THE RESEARCH PROJECT}
+
+\subsection{Goals of the research}
+
+The main goal of the project is to understand and assess the effect of climate change on the dynamics of the Canary Current Upwelling System, with a particular focus on wind forcing. This focus on the wind includes the study of extreme events, such as the tropical storm \textit{Hermine} (September 2022) or \textit{Therese}, which hit the islands in March 2026.
+
+\subsubsection{Operational goal}
+
+The main goal will be addressed by deploying a high-resolution numerical model (CROCO, \url{https://www.croco-ocean.org/}) around the Canary Islands, capable of resolving processes ranging from meso\-scale down to sub\-mesoscale, and by validating the model results with comparison with in situ and satellite measurements. The simulations will be run on a C\'{E}CI supercomputer (see Document on "KEY ELEMENTS"), allowing us to run different configurations and to work at a fine resolution. 
+
+\subsubsection{Scientific goals}
+
+The scientific goals concern processes occurring at different spatial and temporal scales, having in common the wind as a mechanism for their generation. 
+\begin{enumerate}
+\item Understand the role of wind variability, in a context of climate change, on the coastal upwelling.
+\item Characterise the ocean response to extreme wind events (storms Delta, Hermine, Thérèse) in terms of temperature, salinity, and mixed layer depth.
+\item Study eddy generation by the Canary islands, along with their dynamics, and long-distance transport of water properties around the islands
+\item Investigate upwelling filaments and their interaction with eddies
+\item Assess the impact of river runoffs triggered by extreme precipitation events on local ocean properties
+\item Quantify the ocean response under future climate scenarios
+\end{enumerate}
+
+\subsubsection{Longer-term goals}
+
+These goals are considered during the preparation of the project, even if they will not be addressed directly. The underlying idea is that the results will be made public so that other teams of scientists can re-use them for their own applications, for instance:
+\begin{itemize}
+\item Detection of marine heat wave based on the temperature fields at surface but also at depth.
+\item Coupling with a biogeochemical model to study processes such as the export of carbon by filaments or occurrence of \textit{Trichodesmium erythraeum} blooms (a type of cyanobacteria) and their relation with the environmental conditions (temperature, salinity, wind, oxygen concentration, \ldots).
+\item Particle tracking simulations based on the simulated velocities, for instance with the module Parcels (\url{https://parcels-code.org/})
+\end{itemize}
+
+\newpage
+
+\subsection{State of the art}
+
+The Canary Islands are embedded in the Canary Current Upwelling System, one of the four major Eastern Boundary Upwelling Systems (EBUS) in the world ocean. These systems are located on the eastern margins of the major ocean gyres and are characterized by where persistent alongshore winds. The winds drive the offshore displacement of surface waters (through Ekman transport), which is replaced by cold, nutrient-rich water from depth, a process known as coastal upwelling. 
+
+The EBUS are among the most productive marine ecosystems on the planet \citep{Pauly_1995}. The Trade winds drive coastal upwelling along the Northwest African coast, bringing cold, nutrient-rich waters to the surface. The sensitivity of this upwelling to wind forcing has been well established in the literature (Bakun). The seasonal and interannual variability of the upwelling system, including along the Moroccan coast, has also been documented.
+Island-induced dynamics
+The presence of the Canary Islands significantly perturbs both the atmospheric and oceanic general circulation. The islands generate wakes, mesoscale eddies, and upwelling filaments in their lee. These filaments export upwelled water toward the open ocean, and their interactions with eddies have been studied. Eddies are known to transport water properties — including chlorophyll-a concentration — over long distances. The asymmetry in vegetation between the windward (barlovento) and leeward (sotavento) sides of the islands illustrates the well-known influence of wind on the local environment, though the oceanic equivalent of this contrast remains less characterised. An eddy corridor south of the islands has been identified and described (Sangrà et al.).
+Extreme events
+The region has recently experienced intense wind and precipitation events. Storm Delta (November 2005) produced wind gusts of 152 km/h at La Palma airport and close to 250 km/h at the Izaña observatory. More recently, Storm Hermine (2021) and Storm Thérèse (2026) have affected the archipelago. These extreme events also triggered unusual river runoffs, introducing freshwater into a region where such inputs are not common, with potential impacts on local ocean properties that remain poorly documented.
+
+\subsubsection{Existing modelling efforts}
+Several numerical modelling efforts have been carried out in the region. Mason et al. (2009, 2010) developed a regional model of the Canary Islands, which has since been used for process-oriented studies, including the dynamics of anticyclones and intrathermocline eddies (Troupin et al.). However, these efforts were largely based on climatological rather than interannual forcing, limiting their ability to capture the response to specific events or long-term trends. More recently, work by Yeray Santana aimed at coupling a physical model with a biogeochemical component. In an operational context, the Spanish Harbour Authority (Puertos del Estado) runs the SAMOA system, a high-resolution ROMS-based model nested into the Copernicus IBI (NEMO) model, though its focus is on harbour applications and wave forecasting rather than open-ocean dynamics.
+At the global scale, the GLORYS reanalysis provides ocean state estimates, while the regional IBI model offers finer resolution over the Iberia-Biscay-Ireland domain. However, the IBI model has been shown to inadequately reproduce fine-scale features, particularly the eddies generated south of the islands, and its domain boundaries lie too close to the archipelago to properly study eddy generation dynamics.
+Observational assets
+The ESTOC (European Time Series Oceanographic Station of the Canary Islands), located 60 nautical miles north of Gran Canaria at 3,670 m depth, provides long-term in situ observations that are valuable for model validation. Altimetry data (AVISO) enables the detection and tracking of mesoscale eddies. Satellite sea surface temperature imagery is available but lacks sufficient resolution near river mouths and complex coastal areas.
+
+
+\subsection{Research project}
+
+\subsection{Work plan (to be described for the whole duration of the project)}
+
+
+\bibliography{../bib/project.bib}
+
+
+
+\end{document}
