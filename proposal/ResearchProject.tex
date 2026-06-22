@@ -15,8 +15,19 @@
 \usepackage{titlesec}
 \usepackage{url}
 \usepackage[colorlinks,urlcolor=blue,citecolor=blue]{hyperref} 
-\usepackage{natbib}
-\bibliographystyle{plainnat}
+\usepackage[round]{natbib}
+\bibliographystyle{referencelist2}
+
+%\usepackage[
+%    backend=biber,
+%    style=numeric-comp,
+%    maxcitenames=1,
+%    maxbibnames=2,
+%    backref=true,
+%    natbib=true
+%]{biblatex}
+%
+%\addbibresource{../bib/project.bib}
 
 \DeclareUrlCommand\doi{DOI:~\def\UrlLeft##1\UrlRight{\nobreakspace\href{http://dx.doi.org/##1}{##1}}\urlstyle{sf}}
 
@@ -53,6 +64,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
 \fancyhead[R]{\fontsize{10}{12}\selectfont Fonds de la Recherche Scientifique – FNRS}
 
 
@@ -104,11 +116,10 @@ The main goal will be addressed by deploying a high-resolution numerical model (
 The scientific goals concern processes occurring at different spatial and temporal scales, having in common the wind as a mechanism for their generation. 
 \begin{enumerate}
 \item Understand the role of wind variability, in a context of climate change, on the coastal upwelling.
-\item Characterise the ocean response to extreme wind events (storms Delta, Hermine, Thérèse) in terms of temperature, salinity, and mixed layer depth.
-\item Study eddy generation by the Canary islands, along with their dynamics, and long-distance transport of water properties around the islands
-\item Investigate upwelling filaments and their interaction with eddies
-\item Assess the impact of river runoffs triggered by extreme precipitation events on local ocean properties
-\item Quantify the ocean response under future climate scenarios
+\item Characterise the ocean response to extreme events involving strong wind and river runoffs triggered by extreme precipitation.
+\item Study eddy generation by the Canary islands, with a characterisation of their demographics (eddy size, lifespan, rotational direction, \ldots), and long-distance transport of heat and salt. 
+\item Investigate the generation of upwelling filaments and their interaction with eddies.
+\item Quantify the ocean response under future climate scenarios.
 \end{enumerate}
 
 \subsubsection{Longer-term goals}
@@ -126,17 +137,26 @@ These goals are considered during the preparation of the project, even if they w
 
 The Canary Islands are embedded in the Canary Current Upwelling System, one of the four major Eastern Boundary Upwelling Systems (EBUS) in the world ocean. These systems are located on the eastern margins of the major ocean gyres and are characterized by where persistent alongshore winds. The winds drive the offshore displacement of surface waters (through Ekman transport), which is replaced by cold, nutrient-rich water from depth, a process known as coastal upwelling. 
 
-The EBUS are among the most productive marine ecosystems on the planet \citep{Pauly_1995}. The Trade winds drive coastal upwelling along the Northwest African coast, bringing cold, nutrient-rich waters to the surface. The sensitivity of this upwelling to wind forcing has been well established in the literature (Bakun). The seasonal and interannual variability of the upwelling system, including along the Moroccan coast, has also been documented.
+The EBUS are among the most productive marine ecosystems on the planet \citep{Pauly_1995}. The Trade winds drive coastal upwelling along the Northwest African coast, bringing cold, nutrient-rich waters to the surface. The sensitivity of this upwelling to wind forcing has been well established in the literature \citep{Bakun_1990}. The seasonal and interannual variability of the upwelling system, including along the Moroccan coast, has also been documented.
 Island-induced dynamics
-The presence of the Canary Islands significantly perturbs both the atmospheric and oceanic general circulation. The islands generate wakes, mesoscale eddies, and upwelling filaments in their lee. These filaments export upwelled water toward the open ocean, and their interactions with eddies have been studied. Eddies are known to transport water properties — including chlorophyll-a concentration — over long distances. The asymmetry in vegetation between the windward (barlovento) and leeward (sotavento) sides of the islands illustrates the well-known influence of wind on the local environment, though the oceanic equivalent of this contrast remains less characterised. An eddy corridor south of the islands has been identified and described (Sangrà et al.).
+The presence of the Canary Islands significantly perturbs both the atmospheric and oceanic general circulation. The islands generate wakes, mesoscale eddies, and upwelling filaments in their lee. These filaments export upwelled water toward the open ocean, and their interactions with eddies have been studied. Eddies are known to transport water properties — including chlorophyll-a concentration — over long distances. The asymmetry in vegetation between the windward and leeward sides of the islands illustrates the well-known influence of wind on the local environment, though the oceanic equivalent of this contrast remains less characterised. An eddy corridor south of the islands has been identified and described \citep{Sangra_2009}.
 Extreme events
-The region has recently experienced intense wind and precipitation events. Storm Delta (November 2005) produced wind gusts of 152 km/h at La Palma airport and close to 250 km/h at the Izaña observatory. More recently, Storm Hermine (2021) and Storm Thérèse (2026) have affected the archipelago. These extreme events also triggered unusual river runoffs, introducing freshwater into a region where such inputs are not common, with potential impacts on local ocean properties that remain poorly documented.
+The region has recently experienced intense wind and precipitation events. Storm Delta (November 2005) produced wind gusts of 152 km/h at La Palma airport and close to 250 km/h at the Izaña observatory. More recently, Storm Hermine (2021) and Storm Therese (2026) have affected the archipelago. These extreme events also triggered unusual river runoffs, introducing freshwater into a region where such inputs are not common, with potential impacts on local ocean properties that remain poorly documented.
 
 \subsubsection{Existing modelling efforts}
-Several numerical modelling efforts have been carried out in the region. Mason et al. (2009, 2010) developed a regional model of the Canary Islands, which has since been used for process-oriented studies, including the dynamics of anticyclones and intrathermocline eddies (Troupin et al.). However, these efforts were largely based on climatological rather than interannual forcing, limiting their ability to capture the response to specific events or long-term trends. More recently, work by Yeray Santana aimed at coupling a physical model with a biogeochemical component. In an operational context, the Spanish Harbour Authority (Puertos del Estado) runs the SAMOA system, a high-resolution ROMS-based model nested into the Copernicus IBI (NEMO) model, though its focus is on harbour applications and wave forecasting rather than open-ocean dynamics.
-At the global scale, the GLORYS reanalysis provides ocean state estimates, while the regional IBI model offers finer resolution over the Iberia-Biscay-Ireland domain. However, the IBI model has been shown to inadequately reproduce fine-scale features, particularly the eddies generated south of the islands, and its domain boundaries lie too close to the archipelago to properly study eddy generation dynamics.
-Observational assets
-The ESTOC (European Time Series Oceanographic Station of the Canary Islands), located 60 nautical miles north of Gran Canaria at 3,670 m depth, provides long-term in situ observations that are valuable for model validation. Altimetry data (AVISO) enables the detection and tracking of mesoscale eddies. Satellite sea surface temperature imagery is available but lacks sufficient resolution near river mouths and complex coastal areas.
+
+Several numerical modelling efforts have been carried out in the region. \citet{Mason_2011} developed a regional model of the Canary Islands, which has since been used for process-oriented studies, including the dynamics of an anticyclonic eddy \citep{Estrada_Allis_2019}, the offshore transport of organic carbon \citep{Santana_Falcon_2020} and the generation of upwelling filaments \citep{TROUPIN2012OM,SANGRA15}. However, these efforts were largely based on climatological rather than interannual forcing, limiting their ability to capture the response to specific events or long-term trends. 
+
+In a more operational context, the Spanish Harbour Authority (\textit{Puertos del Estado}) runs the SAMOA system \citep{Sotillo_2019}, a high-resolution ROMS-based model nested into the Copernicus Atlantic-Iberian Biscay Irish (IBI) model, though its focus is on harbour applications and wave forecasting rather than open-ocean dynamics. At the global scale, the GLORYS reanalysis \citep{Lellouche_2021} provides ocean state estimates, while the regional IBI model \citep{Sotillo_2015} has its domain boundaries too close to the archipelago to properly study eddy generation dynamics. 
+
+\subsubsection{Observational data}
+
+Due to its important dynamics (upwelling) and the presence of mesoscale features (eddies, island wakes, filaments, \ldots), the Canary Islands upwelling system has been frequently visited by oceanographic cruise.  
+
+
+The ESTOC (European Time Series Oceanographic Station of the Canary Islands), located 60 nautical miles north of Gran Canaria at 3,670 m depth, provides long-term in situ observations that are valuable for model validation. 
+
+Remote-sensed data include altimetry, which enables the detection and tracking of mesoscale eddies; sea surface temperature at a spatial resolution close to 1~km, but which is affected by clouds and lacks sufficient resolution in complex coastal areas.
 
 
 \subsection{Research project}
@@ -144,6 +164,7 @@ The ESTOC (European Time Series Oceanographic Station of the Canary Islands), lo
 \subsection{Work plan (to be described for the whole duration of the project)}
 
 
+%\printbibliography
 \bibliography{../bib/project.bib}
 
 

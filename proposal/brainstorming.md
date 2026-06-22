@@ -12,7 +12,7 @@
 
 - Canary islands in the Canary Current
 - Canary upwelling system, one of the 4 main EBUS → productivity
-- Islands perturbation of the general flow (atmospheric & oceanic) → wakes, difference of vegetation, eddies, filaments (@SANGcoaRA)
+- Islands perturbation of the general flow (atmospheric & oceanic) → wakes, difference of vegetation, eddies, filaments (@SANGRA)
 - Coastal upwelling creating by Trade winds → sensitivity to wind (@BAKUN)
 - Upwelling filaments → export upwelled water toward the open ocean
 - Interactions with the eddies
