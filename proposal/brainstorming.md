@@ -121,13 +121,7 @@ Rivers?
 - Chose an algorithm that we know has been previously, successfuly used in the region of interest (). Comparing different algorithm not in the scope of this work, would not bring additional value.
 AI-based eddy detection? Not sure it would be useful. CHECK IF EXISTS
 
-# Work packages
-
-The work is organised around four workpackages, three of them are successive, one of them if continueus.
-
-WP1: code compilation, installation, deployment, preparation onf input files, configuration on HPC infrastructure (CÉCI), simulations, optimisation, validation, sensitivity.
-WP2: simlulation around specific events. Analysis of atmospheric forcing. 
-WP3: simulation using climate change forcing.
+rcing.
 WP4: publication & outreach
 
 
