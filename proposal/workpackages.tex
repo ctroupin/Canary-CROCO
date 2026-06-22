@@ -1,0 +1,179 @@
+\documentclass[a4paper,12pt,svgnames]{article}
+\usepackage{fontspec}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage[table]{xcolor}
+%\usepackage[grid]{eso-pic}
+\usepackage{eso-pic}
+\usepackage{graphicx}
+\usepackage{parskip}
+\usepackage{soul}
+\usepackage{doi}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+
+\newtcbox{\wpbadge}[1][]{
+  nobeforeafter,
+  tcbox raise base,
+  enhanced,
+  boxrule=0.4pt,
+  top=0pt, bottom=0pt, left=-1pt, right=-1pt,
+  arc=2pt,
+  #1
+}
+
+\newcommand{\wpone}  {\wpbadge[colframe=teal!70!black,   colback=teal!12,   coltitle=teal!30!black]  {\textbf{WP1}}}
+\newcommand{\wptwo}  {\wpbadge[colframe=violet!60,       colback=violet!10, coltitle=violet!40!black]{\textbf{WP2}}}
+\newcommand{\wpthree}{\wpbadge[colframe=orange!70!black, colback=orange!12, coltitle=orange!30!black]{\textbf{WP3}}}
+\newcommand{\wpfour} {\wpbadge[colframe=gray!50,         colback=gray!10,   coltitle=gray!40!black]  {\textbf{WP4}}}
+
+
+\usetikzlibrary{positioning, arrows.meta, fit, backgrounds}
+
+\setul{}{2pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=DarkGreen,
+    pdfpagemode=FullScreen,
+}
+
+\bibliographystyle{referencelist2}
+
+
+% Set main font as Arial
+\setmainfont{ARIAL}[
+  Path           = //home/ctroupin/.fonts/,   % optional: explicit path
+  Extension      = .TTF,
+  UprightFont    = *,
+  BoldFont       = *BD,
+  ItalicFont     = *I,
+  BoldItalicFont = *BI
+]
+
+% Ensure margins are correct
+\usepackage[a4paper,left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm,headsep=0.3cm,footskip=0.8cm]{geometry}
+
+% Trick fo
+\newcommand{\fakesc}[1]{{\addfontfeatures{Scale=0.8}\MakeUppercase{#1}}}
+
+% Configure header
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\fontsize{10}{12}\selectfont Fonds de la Recherche Scientifique – FNRS}
+
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\renewcommand{\arraystretch}{1.65}
+\begin{document}
+
+\noindent
+\begin{tabular}{|p{9.2cm}|p{2.6cm}|p{3.0cm}|}
+  \hline
+  \multirow{2}{9.2cm}{\centering\fontsize{14}{17}\selectfont\textbf{}}
+    & \centering\fontsize{10}{12}\selectfont\textbf{Instrument}
+    & \centering\arraybackslash\fontsize{10}{12}\selectfont\textbf{e-space number} \\
+  \cline{2-3}
+    & &  \\
+  \hline
+\end{tabular}
+
+\setlist[itemize]{noitemsep}
+\setlist[itemize]{itemsep=0cm}
+\setlist[itemize]{leftmargin=*}
+
+\vspace{0.8em}
+
+{\fontsize{11.5}{17}\selectfont{\textbf{\ul{Work packages}}}}
+\vspace{1em}
+
+The project is organised into four work packages: three sequential and one transversal.
+
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  every node/.style={align=center},
+  wpbox/.style={
+    draw, rounded corners=4pt, minimum width=3.8cm, minimum height=1.4cm,
+    text width=3.6cm, inner sep=6pt
+  },
+  arr/.style={-{Stealth[length=5pt]}, thick},
+  dasharr/.style={-{Stealth[length=4pt]}, dashed, gray!60},
+]
+
+%% Sequential WPs
+\node[wpbox, fill=teal!15,   draw=teal!60]   (wp1) at (0,0)
+  {\textbf{WP1}\\Model deployment};
+
+\node[wpbox, fill=violet!12, draw=violet!50,
+      right=1.2cm of wp1] (wp2)
+  {\textbf{WP2}\\Model validation};
+
+\node[wpbox, fill=orange!15, draw=orange!60,
+      right=1.2cm of wp2] (wp3)
+  {\textbf{WP3}\\Extreme events};
+
+%% Sequential arrows
+\draw[arr] ([yshift=3pt]wp1.east)  -- ([yshift=3pt]wp2.west);
+\draw[arr] ([yshift=-3pt]wp2.west) -- ([yshift=-3pt]wp1.east);
+
+%% WP2 -> WP3 (unidirectional, unchanged)
+\draw[arr] (wp2.east) -- (wp3.west);
+
+%% WP4 transversal — fitted below the three boxes
+\begin{scope}[on background layer]
+  \node[wpbox,
+        fill=gray!8, draw=gray!50,
+        minimum width=12.8cm,
+        text width=12.6cm,
+        below=1cm of wp2,
+        dashed] (wp4)
+    {\textbf{WP4\qquad Dissemination \& publications}};
+\end{scope}
+
+%% Dashed arrows from WPs down to WP4
+\draw[dasharr] (wp1.south) -- (wp1.south |- wp4.north);
+\draw[dasharr] (wp2.south) -- (wp2.south |- wp4.north);
+\draw[dasharr] (wp3.south) -- (wp3.south |- wp4.north);
+
+\end{tikzpicture}
+\end{figure}
+
+{\bf\wpone~Model deployment.} The CROCO ocean model \citep{CROCOmodel,MARCHESIELLO2021} will be compiled and made operational on both a local workstation and on the NIC5 supercomputer of the CÉCI consortium. This encompasses downloading and compiling the code with MPI support, and preparing all required input files (grids, initial conditions, boundary conditions, atmospheric forcing) using the CROCO Pytools \citep{CROCO_PYTOOLS}. Simulations will be carried out in a set of nested domains, targeting approximately 1~km around the Canary Islands archipelago.
+
+{\bf\wptwo~Model validation.} The outputs from \wpone\,will be systematically evaluated against multiple observational and reanalysis datasets to verify that the model faithfully reproduces the known oceanographic structures of the region:\begin{itemize}
+    \item Reanalysis products: large-scale features such as the coastal upwelling and boundary currents must be consistent with the coarser-resolution reference fields used to force the model.
+    \item Satellite sea surface temperature: high-resolution thermal imagery enables the evaluation of mesoscale structures (e.g., eddies, fronts and filaments) at the ocean surface.
+    \item In situ observations: hydrographic profiles and autonomous sensor data are used to validate subsurface fields, with particular attention to the mixed-layer depth, a key variable for air-sea exchanges.
+\end{itemize}
+An additional validation metric is eddy detection and tracking using the \texttt{py-eddy-tracker} algorithm \citep{Mason_2014,DELEPOULLE2022}. Mesoscale eddies play a central role in redistributing heat, freshwater and nutrients; their correct representation in the model is therefore a prerequisite for the subsequent simulations.
+
+{\bf\wpthree~Simulations of extreme events and river runoff.} Building on the validated configuration from \wptwo, this WP focuses on extreme meteorological events characterised by strong winds and intense precipitation. A key case study is \textit{Tropical Storm Delta} (November 2005), which caused an estimated €312 million in damage across the archipelago with sustained winds reaching 110~km/h. 
+
+The influence of episodic river runoff will be investigated with a focus on the Barranco de las Angustias (western La Palma). Given the absence of observational data, a sensitivity analysis approach will be adopted: a near-zero baseline discharge of (\qty{0.1}{\cubic\meter\per\second}) will be compared against flash-flood scenarios (\qty{100}{\cubic\meter\per\second} - \qty{1000}{\cubic\meter\per\second}). Each event will be parameterised as a short pulse reaching a prescribed maximum before decaying to zero within 24~hours, with appropriate salinity (0~psu) and temperature (below ambient seawater, reflecting winter upland conditions) assigned to the riverine input.
+
+{\bf\wpfour~Dissemination and publications.} This transversal WP coordinates all communication and dissemination activities throughout the project. Scientific results will be submitted to peer-reviewed international journals. Model outputs will be made publicly accessible via a Thredds Data Server (or equivalent), enabling the wider research community to download and subset fields of interest by region or variable. To lower the barrier to reuse, the datasets will be accompanied by Jupyter notebooks demonstrating standard operations such as spatial subsetting, variable extraction, and computation of common diagnostics (e.g.\ monthly means, mixed-layer depth). This commitment to open science ensures that the data and tools produced by the project remain a lasting resource beyond its formal duration.
+
+
+
+
+
+\bibliography{../bib/project.bib}
+
+\end{document}
