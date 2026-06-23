@@ -100,18 +100,7 @@
 
 \section{Research Project}
 
-The core of this project relies on the implementation of a high-resolution numerical ocean model for the Canary Islands region. The chosen modelling system is CROCO \citep[Coastal and Regional Ocean COmmunity model;][]{CROCOmodel,MARCHESIELLO2021}, an evolution of the well-established ROMS-AGRIF framework \citep{Debreu_2012}. CROCO is open-source, community-driven, and optimised for high-performance computing. Two key technical advantages justify this choice:
-\begin{enumerate}
-\item Its online two-way nesting through AGRIF \citep[Adaptive grid refinement in Fortran;][]{Debreu_2008}, which allows the high-resolution child grid to feed information back to the coarser parent grid.
-\item Its non-hydrostatic capability, relevant when dealing with horizontal resolutions of around 300 metres.
-\end{enumerate}
-Previous experience with ROMS within the GHER team significantly reduces the initial learning curve associated with model setup. The required input files (grids, initial conditions, boundary conditions, atmospheric forcing) will be prepared using the CROCO Pytools \citep{CROCO_PYTOOLS}.
 
-The model will be forced at its lateral boundaries using the GLORYS global reanalysis \citep{Lellouche2018}, preferred over the regional IBI model despite its coarser resolution: IBI struggles to reproduce fine-scale features — particularly the eddies generated south of the islands — and its domain boundaries lie too close to the study area to properly capture eddy generation and propagation. Atmospheric forcing will use ERA5 reanalysis fields.
-
-The project is structured into four work packages (\wpone–\wpfour), detailed in Section~\ref{sec:workpackages}. Briefly, \wpone~covers model deployment on both a local workstation and the NIC5 supercomputer; \wptwo~focuses on systematic validation against observational and reanalysis datasets; \wpthree~investigates the ocean response to extreme meteorological events and episodic river runoff; and \wpfour~coordinates dissemination and open-science activities throughout the project.
-
-To analyse the model outputs, several diagnostics will be employed across \wptwo~and \wpthree. Sea surface temperature will provide a first-order picture of air-sea interactions and coastal upwelling patterns. Salinity will be examined with particular attention to river mouth areas, where in situ measurements are scarce and satellite imagery lacks sufficient resolution. Mixed layer depth will serve as an integrative variable summarising the combined effect of atmospheric forcing and ocean stratification. Eddy detection and tracking using the \texttt{py-eddy-tracker} algorithm \citep{Mason_2014,DELEPOULLE2022} will be applied consistently across GLORYS, IBI, AVISO altimetry data, and the model outputs, given the central role of mesoscale eddies in redistributing heat, freshwater and nutrients. Finally, Lagrangian particle tracking using OceanParcels \citep{Delandmeter_2019} will complement the Eulerian diagnostics by tracing water mass pathways and quantifying offshore export of upwelled waters.
 
 \section{Work packages \label{sec:workpackages}}
 

@@ -1003,7 +1003,6 @@ FUNCTION {unpublished}
   fin.entry
 }
 
-<<<<<<< HEAD
 FUNCTION {software}
 { output.bibitem
   format.authors output
@@ -1032,8 +1031,6 @@ FUNCTION {software}
   fin.entry
 }
 
-=======
->>>>>>> 0d63c6a (update research project)
 FUNCTION {default.type} { misc }
 
 
