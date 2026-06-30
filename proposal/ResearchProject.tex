@@ -17,27 +17,27 @@
   \hline
 \end{tabular}
 
-Note: should not exceed 8 pages in total
+\textbf{\large Note: should not exceed 8 pages in total}
 
 \section{REPORT ON PAST RESEARCH}
 
 Since its creation, the GHER has developed strong expertise in numerical hydrodynamical modelling. Initial work focused on the Mediterranean Sea, subsequently expanding to other regions of scientific interest, including the North Sea, the Black Sea, and the Canary Current upwelling system.
 
-Research on the Canary Current system led to particularly significant outputs. A doctoral thesis (\textit{Study of the Cape Ghir upwelling filament using variational data analysis and regional numerical model}, C. Troupin, \url{https://hdl.handle.net/2268/105400}), investigated the dynamics of coastal upwelling filaments through the combined use of variational data interpolation techniques (DIVA software) and regional ocean modelling (ROMS model). This work, complemented by several peer-reviewed publications (listed in "Significant publications"), demonstrated the group's capacity to combine observational data and high-resolution, numerical simulations in complex oceanographic settings.
+Research on this latter subject led to particularly significant outputs: a doctoral thesis entitled \textit{Study of the Cape Ghir upwelling filament using variational data analysis and regional numerical model} by C.~Troupin (\url{https://hdl.handle.net/2268/105400}), investigated the dynamics of coastal upwelling filaments through the combined use of variational data interpolation techniques (DIVA software) and regional ocean modelling (ROMS model). This work and the associated peer-reviewed publications (listed in "Significant publications"), demonstrated the group's capacity to combine observational data and high-resolution, numerical simulations in complex oceanographic settings.
 
-The group's research also encompass the analysis and spatial interpolation of observational data (both in situ and remotely-sensed). A key driver of this evolution has been active participation in European research initiatives, which have enabled the group to develop recognised expertise and to build a wide international collaboration network. Examples of projects include initiatives such as SeaDataNet, EMODnet, and the Copernicus Marine Service.
+The group's research also encompass the analysis and spatial interpolation of observational data (both in situ and remotely-sensed). A key driver of this evolution has been an uninterrupted and active participation in European research initiatives. These enabled the group to develop recognised expertise and to build a wide international collaboration network. Examples of projects include SeaDataNet, EMODnet, and BlueCloud.
 
-This knowledge of observational data analysis is particularly valuable for the validation of the numerical simulation results.
+This knowledge of observational data analysis is particularly valuable for the validation of the numerical simulation results. 
 
 \section{DESCRIPTION OF THE RESEARCH PROJECT}
 
 \subsection{Goals of the research}
 
-The main goal of the project is to understand and assess the effect of the wind on the dynamics of the Canary Current Upwelling System at the submesoscale. This focus on the wind includes the study of extreme events, such as the tropical storm \textit{Hermine} (September 2022) or \textit{Therese} (March 2026).
+The main objective of the project is to understand and assess the effect of the atmospheric forcing on the dynamics of the Canary Current Upwelling System up to the submesoscale (horizontal scales from numrange{0.1}{10}~\unit{km} in a perspective of climate change. The main focus will be on the wind, including the study of extreme events, such as the tropical storm \textit{Hermine} \citep[September 2022,][]{QuinteroPlaza2025} or \textit{Therese} (March 2026).
 
 \subsubsection{Operational goal}
 
-The main goal will be addressed by deploying a high-resolution numerical model (CROCO, \url{https://www.croco-ocean.org/}) around the Canary Islands, capable of resolving processes ranging from meso\-scale down to sub\-mesoscale, and by validating the model results with comparison with in situ and satellite measurements. The simulations will be run on a C\'{E}CI supercomputer (see Document on "KEY ELEMENTS"), allowing us to run different configurations and to work at a fine resolution. 
+The main goal will be addressed by deploying a high-resolution numerical model (CROCO, \url{https://www.croco-ocean.org/}) around the Canary Islands, capable of resolving processes ranging from meso\-scale down to sub\-mesoscale, and by validating the model results with comparison with in situ and satellite measurements. The simulations will be run on a C\'{E}CI supercomputer (see Document on "KEY ELEMENTS"), allowing us to test different configurationss and run the model in different sub-domains. 
 
 \subsubsection{Scientific goals}
 
@@ -45,7 +45,7 @@ The scientific goals concern processes occurring at different spatial and tempor
 \begin{enumerate}
 \item Understand the role of wind variability, in a context of climate change, on the coastal upwelling.
 \item Characterise the ocean response to extreme events involving strong wind and river runoffs triggered by extreme precipitation.
-\item Study eddy generation by the Canary islands, with a characterisation of their demographics (eddy size, lifespan, rotational direction, \ldots), and long-distance transport of heat and salt. 
+\item Study eddy generation by the Canary islands, with a characterisation of their demographics (radius, lifespan, rotational direction, birthplace, \ldots), and long-distance transport of heat and salt. 
 \item Investigate the generation of upwelling filaments and their interaction with eddies.
 \item Quantify the ocean response under future climate scenarios.
 \end{enumerate}
@@ -61,9 +61,9 @@ These goals are considered during the preparation of the project, even if they w
 
 \subsection{State of the art}
 
-The Canary Islands are embedded in the Canary Current Upwelling System, one of the four major \textit{Eastern Boundary Upwelling Systems} (EBUS) in the world ocean. These systems are located on the eastern margins of the major ocean gyres and are characterized by where persistent alongshore winds. The winds drive the offshore displacement of surface waters (through Ekman transport), which is replaced by cold, nutrient-rich water from depth, a process known as coastal upwelling. 
+The Canary Islands are embedded in the Canary Current Upwelling System, one of the four major \textit{Eastern Boundary Upwelling Systems} (EBUS) in the world ocean. These systems are located on the eastern margins of the major ocean gyres and are characterized by persistent equatorward winds. The winds drive the offshore displacement of surface waters (through Ekman transport), which is replaced by cold, nutrient-rich water from depth. This process is known as \textit{coastal urougpwelling} and is easily detected through satellite imagery, thanks to its thermal signature. 
 
-The EBUS are among the most productive marine ecosystems on the planet \citep{Pauly_1995}. The Trade winds drive coastal upwelling along the Northwest African coast, bringing cold, nutrient-rich waters to the surface. The sensitivity of this upwelling to wind forcing has been well established in the literature \citep{Bakun_1990}. The seasonal and inter-annual variability of the upwelling system, including along the Moroccan coast, has also been documented.
+A consequence of the upwelling is that EBUS are among the most productive marine ecosystems on the planet \citep{Pauly_1995}. The sensitivity of this upwelling to wind forcing has been well established in the literature \citep{Bakun_1990}. The seasonal and inter-annual variability of the upwelling system, including along the Moroccan coast, has also been documented.
 Island-induced dynamics
 The presence of the Canary Islands significantly perturbs both the atmospheric and oceanic general circulation. The islands generate wakes, mesoscale eddies, and upwelling filaments in their lee. These filaments export upwelled water toward the open ocean, and their interactions with eddies have been studied. Eddies are known to transport water properties — including chlorophyll-a concentration — over long distances. The asymmetry in vegetation between the windward and leeward sides of the islands illustrates the well-known influence of wind on the local environment, though the oceanic equivalent of this contrast remains less characterised. An eddy corridor south of the islands has been identified and described \citep{Sangra_2009}.
 Extreme events
