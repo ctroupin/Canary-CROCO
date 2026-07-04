@@ -5,7 +5,7 @@
 \usepackage{multirow}
 \usepackage{tabularx}
 \usepackage{colortbl}
-\usepackage[table]{xcolor}
+\usepackage[table,svgnames]{xcolor}
 %\usepackage[grid]{eso-pic}
 \usepackage{eso-pic}
 \usepackage{graphicx}
@@ -18,7 +18,7 @@
 \usepackage{tikz}
 \usepackage{fancyhdr}
 \usepackage{caption}
-\usepackage[colorlinks,urlcolor=blue,citecolor=blue]{hyperref} 
+\usepackage[colorlinks,urlcolor=DarkGreen,citecolor=DarkGreen]{hyperref} 
 \usepackage[round]{natbib}
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
@@ -48,6 +48,12 @@
   {\thesubsection}
   {1em}
   {\uline}
+  
+  \titleformat{\subsubsection}
+  {\bf\fontsize{11.5}{12}\selectfont}
+  {\thesubsubsection}
+  {1em}
+  {}
 
 
 \newtcbox{\wpbadge}[1][]{
