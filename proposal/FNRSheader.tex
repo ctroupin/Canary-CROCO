@@ -10,6 +10,7 @@
 \usepackage{eso-pic}
 \usepackage{graphicx}
 \usepackage{parskip}
+\usepackage{booktabs}
 \usepackage{soul}
 \usepackage[normalem]{ulem}
 \usepackage{titlesec}
@@ -18,12 +19,12 @@
 \usepackage{tikz}
 \usepackage{fancyhdr}
 \usepackage{caption}
-\usepackage[colorlinks,urlcolor=DarkGreen,citecolor=DarkGreen]{hyperref} 
-\usepackage[round]{natbib}
+\usepackage[colorlinks,urlcolor=DarkGreen,citecolor=DarkGreen,linkcolor=DarkOrange,anchorcolor=DarkOrange]{hyperref} 
+\usepackage[authoryear]{natbib}
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
 
-\bibliographystyle{referencelist2}
+\bibliographystyle{referencelist3}
 \usetikzlibrary{positioning, arrows.meta, fit, backgrounds}
 \usepackage[a4paper,left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm,headsep=0.3cm,footskip=0.8cm]{geometry}
 \setul{}{2pt}
@@ -34,7 +35,7 @@
 \setlist[itemize]{noitemsep}
 \setlist[itemize]{itemsep=0cm}
 \setlist[itemize]{leftmargin=*}
-\titlespacing*{\subsubsection}{0pt}{0.5ex}{1ex}
+\titlespacing*{\subsubsection}{0pt}{1ex}{0.8ex}
 \emergencystretch 3em
 
 \titleformat{\section}
@@ -47,7 +48,7 @@
   {\bf\fontsize{11.5}{12}\selectfont}
   {\thesubsection}
   {1em}
-  {\uline}
+  {}
   
   \titleformat{\subsubsection}
   {\bf\fontsize{11.5}{12}\selectfont}
@@ -94,4 +95,4 @@
 \fancyhead[R]{\fontsize{10}{12}\selectfont Fonds de la Recherche Scientifique – FNRS}
 
 \newcommand{\theinstrument}{PDR}
-\newcommand{\theespacenum}{TDB}
+\newcommand{\theespacenum}{40046290}

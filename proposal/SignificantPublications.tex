@@ -1,0 +1,52 @@
+\input{FNRSheader.tex}
+
+
+\usepackage{multibib}
+\newcites{articleA,articleB,articleC}{{10 best publications of your career},{5 publications most relevant to the project},{5 most important oral communications of your career}}
+
+%-----------------------------------------------------------------------------------------------------------
+
+
+\begin{document}
+
+\renewcommand{\arraystretch}{1.65}
+
+\noindent
+
+\begin{tabular}{|>{\centering\arraybackslash}p{9.2cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{3.0cm}|}
+  \hline
+  \multirow{2}{9.2cm}{\centering\fontsize{14}{17}\selectfont\textbf{SIGNIFICANT PUBLICATIONS}}
+    & \fontsize{10}{12}\selectfont\textbf{Instrument}
+    & \fontsize{10}{12}\selectfont\textbf{e-space number} \\
+  \cline{2-3}
+    & \theinstrument & \theespacenum \\
+  \hline
+\end{tabular}
+
+\vspace{0.8em}
+
+{\fontsize{11.5}{17}\selectfont{\textbf{\ul{SIGNIFICANT PUBLICATIONS}}}}
+\vspace{0.5em}
+
+Note that for the most important communication, I list some presentations made by GHER colleagues, as my strategy has always been to involve them early in their career in projects and conferences.
+
+\nocitearticleA{*}
+\bibliographystylearticleA{referencelist4}
+\bibliographyarticleA{../bib/articles01.bib}
+
+\newpage
+\nocitearticleB{*}
+\bibliographystylearticleB{referencelist4}
+\bibliographyarticleB{../bib/articles02.bib}
+
+\nocitearticleC{*}
+\bibliographystylearticleC{referencelist4}
+\bibliographyarticleC{../bib/articles03.bib}
+
+
+
+\end{document}
+
+
+
+

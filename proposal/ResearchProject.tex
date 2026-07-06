@@ -2,76 +2,84 @@
 
 
 \begin{document}
-%\setlength{\ULthickness}{2.5pt}
 
+{
 \renewcommand{\arraystretch}{1.65}
-
-\noindent
-\begin{tabular}{|p{9.2cm}|p{2.6cm}|p{3.0cm}|}
+\begin{tabular}{|>{\centering\arraybackslash}p{9.2cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{3cm}|}
   \hline
   \multirow{2}{9.2cm}{\centering\fontsize{14}{17}\selectfont\textbf{RESEARCH PROJECT}}
     & \centering\fontsize{10}{12}\selectfont\textbf{Instrument}
     & \centering\arraybackslash\fontsize{10}{12}\selectfont\textbf{e-space number} \\
   \cline{2-3}
-    & &  \\
+    & \centering \theinstrument &  \theespacenum \\
   \hline
 \end{tabular}
+}
 
-\textbf{\large Note: should not exceed 8 pages in total}
 
 \section{REPORT ON PAST RESEARCH}
 
-Since its creation, the GHER has developed strong expertise in numerical hydrodynamical modelling. Initial work focused on the Mediterranean Sea, subsequently expanding to other regions of scientific interest, including the North Sea, the Black Sea, and the Canary Current upwelling system.
+Since its creation, the GeoHydrodynamics and Environment Research (GHER) group has developed strong expertise in numerical, hydrodynamical modelling. Initial work focused on the Mediterranean Sea, subsequently expanding to other regions of scientific interest, including the North Sea, the Black Sea, and the Canary Current upwelling system.
 
-Research on this latter subject led to particularly significant outputs: a doctoral thesis entitled \textit{Study of the Cape Ghir upwelling filament using variational data analysis and regional numerical model} by C.~Troupin (\url{https://hdl.handle.net/2268/105400}), investigated the dynamics of coastal upwelling filaments through the combined use of variational data interpolation techniques (DIVA software) and regional ocean modelling (ROMS model). This work and the associated peer-reviewed publications (listed in "Significant publications"), demonstrated the group's capacity to combine observational data and high-resolution, numerical simulations in complex oceanographic settings.
+Research on this latter subject led to particularly significant outputs: a doctoral thesis entitled \textit{Study of the Cape Ghir upwelling filament using variational data analysis and regional numerical model} by C.~Troupin (\url{https://hdl.handle.net/2268/105400}), investigated the dynamics of coastal upwelling filaments through the combined use of variational data interpolation techniques (DIVA software) and regional ocean modelling (ROMS model, very close to the model targeted in this project). This work and the associated peer-reviewed publications (listed in the document "Significant publications"), demonstrated the group's capacity to combine observational data and high-resolution, numerical simulations in complex oceanographic settings.
 
-The group's research also encompass the analysis and spatial interpolation of observational data (both in situ and remotely-sensed). A key driver of this evolution has been an uninterrupted and active participation in European research initiatives. These enabled the group to develop recognised expertise and to build a wide international collaboration network. Examples of projects include SeaDataNet, EMODnet, and BlueCloud.
-
-This knowledge of observational data analysis is particularly valuable for the validation of the numerical simulation results. 
+The group's research also encompasses the analysis and spatial interpolation of observational data (both in situ and remotely-sensed), including, recently with neural-network based techniques. A key driver of this evolution has been an uninterrupted and active participation in European research initiatives (e.g., SeaDataNet, EMODnet, and BlueCloud). These enabled the group to develop recognised expertise and to build a wide international collaboration network. This knowledge of observational data analysis is particularly valuable for the validation of the numerical simulation results. 
 
 \section{DESCRIPTION OF THE RESEARCH PROJECT}
 
 \subsection{Goals of the research}
 
-The Ocean's is fundamental regarding the Earth's climate evolution, as it constitutes a reservoir of heat and is able to capture and store carbon dioxide. Observing and understanding it is challenging due to the wide range of processes taking place at scales from a few millimeters for the turbulence, to thousand kilometers for planetary waves and climate change. 
+The ocean is fundamental regarding the Earth's climate evolution, as it constitutes a reservoir of heat and carbon dioxide. It transports heat from the equator to the poles, regulating our climate and weather patterns. Roughly half of the oxygen production on Earth comes from it. Eastern Boundary Upwelling Systems (EBUS), located in the eastern margins of oceans in tropical and subtropical latitudes (Figure~\ref{fig:ebus}) are among the most productive areas of the World Ocean \citep{Pauly_1995}, accounting for 25\% of the total global marine catches, while only representing 2\% of the total ocean surface. 
 
-Eastern Boundary Upwelling Systems (EBUS) are among the most productive areas of the World Ocean \citep{Pauly_1995}, accounting for 25\% of the total global marine catches, while they only represent 2\% of the total ocean surface. They are generated by the combined effect of equatorward winds and the Earth's rotation: surface waters are transported offshore and replaced by colder, nutrient-rich waters. Along the coastlines of the EBUS, elongated $\mathcal{O}$(100 km) and narrow O(10 km) structures, referred to as \textit{upwelling filaments} export the upwelled, nutrient-rich waters toward the open ocean.
+\begin{figure}[h]
+\centering
+\parbox{.65\textwidth}{
+\includegraphics[width=.6\textwidth]{../figures/SST_wind_summer_2018_07_006.png}
+}\parbox{.35\textwidth}{
+\caption{Location of the four Eastern Boundary Current Upwelling Systems (EBUS). The colour depicts the 20-year averaged sea-surface temperature and the vectors illustrate the mean wind direction.\label{fig:ebus}}
+}
+\end{figure}
 
-The Canary Current Upwelling System (hereinafter referred to as the CanCUS), located in the Atlantic Ocean is one of the 4~EBUS. What distinguish this system with respect to the other EBUS is the presence of several archipelagos, including the Canary Islands, which disrupt the overall flow: in the atmosphere, the Trade winds interact with the island relief and generate the visual von Kármán vortex street \citep[e.g.,][]{ZIMMERMAN1969}, while in the ocean, the passage of Canary Current through the archipelago creates numerous long-lived eddies propagating south-westward, a structure known as the \textit{Canary Eddy Corridor} \citep{SANGRA2007}. Both the filaments and the eddies contribute to exporting the upwelled water and its properties offshore, and have obviously to be taken into account when establishing carbon budget. 
+They are generated by the combined effect of equatorward winds and the Earth's rotation: when the wind along the coast blows during several days toward the Equator, coastal surface waters are transported offshore and replaced by colder, nutrient-rich waters. Along the coastlines of the EBUS, elongated $\mathcal{O}$(100 km) and narrow $\mathcal{O}$(10 km) structures, referred to as \textit{upwelling filaments} \citep{TROUPIN2012OM} export the upwelled, nutrient-rich waters toward the open ocean.
 
-The strong horizontal gradients along the fronts, the interaction of the flow with the islands, or the wind forcing are key ingredients to generate another class of oceanographic processes, acting at shorter spatial and temporal scales: submesoscale currents. These are characterised with an horizontal scale $\mathcal{O}$(0.1-10~km) and a temporal scales ranging from hours to days \citep{McWilliams_2016}. The intense vertical velocities $\mathcal{O}$(100~m/day) associated with submesoscale drive biological processes \citep[][and references therein]{Levy2018}. The downward motion, called \textit{subduction}, contribute to carbon biological pump by bringing organic matter toward deeper layers. Conversely, the upward motions bring nutrient from depth into the surface layer, driving the primary production.
+The Canary Current Upwelling System (hereinafter referred to as the \textit{CanCUS}), located in the Northeast Atlantic Ocean is one of the 4~EBUS. What distinguish this system with respect to the other EBUS is the presence of several archipelagos, including the Canary Islands, which disrupt the overall flow: in the atmosphere, the Trade winds interact with the island relief and generate the visual von Kármán vortex street \citep[e.g.,][]{ZIMMERMAN1969}, while in the ocean, the passage of Canary Current through the archipelago creates numerous long-lived eddies propagating south-westward, a structure known as the \textit{Canary Eddy Corridor} \citep{SANGRA2007}. Both the filaments and the eddies contribute to exporting the upwelled water and its properties offshore, and have obviously to be taken into account when establishing carbon budget. 
+
+The strong horizontal gradients along the fronts, the interaction of the flow with the islands, or the wind forcing are key ingredients to generate another class of oceanographic processes, acting at shorter spatial and temporal scales: submesoscale currents. These are characterised with a horizontal scale $\mathcal{O}$(0.1-10~km) and a temporal scales ranging from hours to days \citep{McWilliams_2016}. The intense vertical velocities $\mathcal{O}$(100~m/day) associated with submesoscale drive biological processes \citep[][and references therein]{Levy2018}. The downward motion, called \textit{subduction}, contribute to carbon biological pump by bringing organic matter toward deeper layers. Conversely, the upward motions bring nutrient from depth into the surface layer, driving the primary production.
 
 Finally, submesoscale dynamics are linked to the ocean's response to episodic wind forcing. During extreme meteorological events, frontal and symmetric instabilities evolve rapidly, leading strong vertical exchanges of heat, salt and nutrient. Within the CanCUS, the impacts of tropical storm \textit{Hermine} \citep[September 2022,][]{Quintero_Plaza_2024} and \textit{Therese} (March 2026) have been documented on land, yet their effect on the ocean properties have not been tackled.
 
 \subsubsection{Scientific goals}
 
 \begin{enumerate}[wide, labelwidth=!, labelindent=0pt]
-\item Characterize submesoscale currents generated at different locations within the CanCUS: coastal area, filament edges, island wakes, \ldots
 
-\item Quantify submesoscale vertical motions.
+\item \textbf{Where and how do submesoscale currents form in the CanCUS?}
+Characterize the small-scale, short-lived currents ($\mathcal{O}$(0.1--10~km), hours to days) generated at contrasting locations within the system: the coastal upwelling zone, the edges of upwelling filaments, and the wakes of the islands.
 
-\item Investigate the coupling between submesoscale dynamics and episodic wind forcing. 
+\item \textbf{How intense is the vertical exchange these currents drive?}
+Quantify the vertical motions associated with submesoscale dynamics, which govern the exchange of carbon, nutrients and heat between the surface layer and the deeper ocean.
 
-\item Assess the oceanic response to tropical storms in the CanCUS.
+\item \textbf{Does episodic wind forcing intensify submesoscale activity?}
+Investigate the coupling between submesoscale dynamics and short-lived, intense wind events, to determine whether such episodes act as triggers for enhanced vertical exchange.
+
+\item \textbf{How does the ocean respond to tropical storms passing over the CanCUS?}
+Assess the oceanic response (submesoscale activity, vertical mixing and velocities) to tropical storms affecting the region, using \textit{Hermine} (2022) and \textit{Therese} (2026) as case studies.
 
 \end{enumerate}
 
 
 \subsection{State of the art}
 
-Submesoscale constitutes a bridge between two relatively well studied scales: the mesoscale (eddies, fronts, filaments, \ldots), and the turbulence, where dissipation takes place \citep{Nikurashin_2012}. It has been increasingly studied with the improvement of spatial resolution in numerical models, with a focus on the mechanism of formation \citep{Thomas_2008}, the route to energy dissipation at the smaller scales \citep{Gula_2016} and its seasonality \citep{Brannigan2015}. The Surface Water Ocean Topography \citep[SWOT,][]{} mission, initiated in December 2022, provides measurement of the sea surface height at an horizontal resolution around 1~km.
-
-
+Submesoscale constitutes a bridge between two relatively well studied scales: the mesoscale (eddies, fronts, filaments, \ldots) with a horizontal length scale $\mathcal{O}$(100~km), and the turbulence, where dissipation takes place \citep{Taylor_2023}. It has been increasingly studied with the improvement of spatial resolution in numerical models, and more recently, diverse observation campaigns allowing the resolution of submesoscale have become more frequent. 
 
 \subsubsection{Observational data}
 
-Thanks to their high productivity, EBUS have been the center of attention of numerous observational studies and projects in the past decades \citep[see for instance the EBUS special issue,][]{Freon2009}. The largest proportion of observational data is obtained through remote-sensing, whereas high-resolution in situ measurements are not so frequent, especially in the CanCUS \citep{Todd_2019}, making it difficult to validate model results below the surface. Altimetry data provides an estimation of the geostrophic current and enables the detection and tracking of mesoscale eddies; sea surface temperature imagery, with a spatial resolutions approaching 1~km, is particularly useful to detect fronts and possibly eddies. 
+Thanks to their high productivity, EBUS have been the centre of attention of numerous observational studies and projects in the past decades \citep[see for instance the EBUS special issue,][]{Freon2009}. The largest proportion of observational data is obtained through remote-sensing, whereas high-resolution in situ measurements are not so frequent, especially in the CanCUS \citep{Todd_2019}, making it difficult to validate model results below the surface. Altimetry data provides an estimation of the geostrophic current and enables the detection and tracking of mesoscale eddies; sea surface temperature imagery, with a spatial resolution approaching 1~km, is particularly useful to detect fronts and possibly eddies. 
 
-Observational efforts focused on the subsmesoscale often involve a dense array of different sensors and platforms deployed in a region of study (surface drifters, gliders, undulating towed vehicles, \ldots), for instance the \textit{Scalable Lateral Mixing and Coherent Turbulence }\citep[LatMix,][]{Shcherbina_2015}, the \textit{Ocean Surface Mixing - Ocean Submesoscale Interaction Study} \citep[OSMOSIS,][]{Thompson_2016} or more recently, the \textit{Sub-Mesoscale Ocean Dynamics Experiment} \citep[S-MODE,][]{Farrar_2025}.
+The \textit{Surface Water Ocean Topography} \citep[SWOT,][]{Fu_2024} mission, initiated in December 2022, provides measurement of the sea surface height at a horizontal resolution around 1~km, enabling the observation of submesoscale on larger areas. In situ, observational efforts focused on the submesoscale often involve a dense array of different sensors and platforms deployed in a region of study (surface drifters, gliders, undulating towed vehicles, \ldots), for instance the \textit{Scalable Lateral Mixing and Coherent Turbulence }\citep[LatMix,][]{Shcherbina_2015}, the \textit{Ocean Surface Mixing - Ocean Submesoscale Interaction Study} \citep[OSMOSIS,][]{Thompson_2016} or more recently, the \textit{Sub-Mesoscale Ocean Dynamics Experiment} \citep[S-MODE,][]{Farrar_2025}. 
 
-Similar massive field campaigns have not been organised in the CanCUS yet. Recent projects such as e-IMPACT included several interdisciplinary cruises targeted in eddies from the Canary Eddy Corridor, using ADCP, CTD, thermosalinograph and SeaSoar \citep{Garcia2026}. These high-resolution datasets are crucial for the validation of the numerical models at submesoscale. TOADD  → sampling anticylonic and cyclonic eddies.
+Similar massive field campaigns have not been organised in the CanCUS yet. Recent projects such as e-IMPACT included several interdisciplinary cruises targeted in eddies from the Canary Eddy Corridor, using ADCP, CTD, thermosalinograph and SeaSoar \citep{Garcia2026}. These high-resolution datasets are crucial for the validation of the numerical models at submesoscale, as they allowed the sampling of cyclonic and anticyclonic eddies in the region of interest.
 
-More globally, international databases (\href{https://www.ncei.noaa.gov/products/world-ocean-database}{World Ocean Database}, \href{https://www.seadatanet.org/}{SeaDataNet}, and the \url{https://marine.copernicus.eu/}{Copernicus Marine Service) are constantly filled with historical data, with a typical 5-10 year delay between their acquisition and their publication. An illustration of the data spatial distribution, as obtained from the World Ocean Database, is shown in Fig.~\ref{fig:insitu}.
+More globally, international databases (\href{https://www.ncei.noaa.gov/products/world-ocean-database}{World Ocean Database}, \href{https://www.seadatanet.org/}{SeaDataNet}, and the \href{https://marine.copernicus.eu/}{Copernicus Marine Service} are constantly filled with historical data, with a typical 5-10 year delay between their acquisition and their publication. An illustration of the data spatial distribution, as obtained from the World Ocean Database, is shown in Figure~\ref{fig:insitu}.
 
 \begin{figure}[h]
 \centering
@@ -82,52 +90,102 @@ More globally, international databases (\href{https://www.ncei.noaa.gov/products
 }
 \end{figure}
 
+\subsubsection{Existing modelling efforts in the CanCUS}
 
-\subsubsection{Existing modelling efforts}
+The current spatial resolution of the global models such as the GLORYS reanalysis \citep[1/12°$\times$1/12°,][]{Lellouche_2021} is not sufficient to capture submesoscale processes, yet they are totally suitable to provide initial and boundary conditions for regional models. The regional \textit{Atlantic-Iberian Biscay Irish} model \citep[IBI, 1/36° $\times$ 1/36°,][]{Sotillo_2015} has its domain boundaries too close to the archipelago to properly study eddy generation dynamics. 
 
-Several numerical modelling efforts have been carried out in the region. \citet{Mason_2011} developed a regional model of the Canary Islands, which has since been used for process-oriented studies, including the dynamics of an anticyclonic eddy \citep{Estrada_Allis_2019}, the offshore transport of organic carbon \citep{Santana_Falcon_2020} and the generation of upwelling filaments \citep{TROUPIN2012OM,SANGRA15}. However, these efforts were largely based on climatological rather than interannual forcing, limiting their ability to capture the response to specific events or long-term trends. 
+\citet{Mason_2011} developed a regional model of the Canary Islands (called \textit{CanBas4}), which has since been used for process-oriented studies, including the dynamics of an anticyclonic eddy \citep{Estrada_Allis_2019}, the offshore transport of organic carbon \citep{Santana_Falcon_2020} and the generation of upwelling filaments \citep{SANGRA15}. However, these models were forced with climatological rather than inter-annual forcing, limiting their ability to capture the response to specific events or long-term trends. 
 
-In a more operational context, the Spanish Harbour Authority (\textit{Puertos del Estado}) runs the SAMOA system \citep{Sotillo_2019}, a high-resolution ROMS-based model nested into the Copernicus Atlantic-Iberian Biscay Irish (IBI) model, though its focus is on harbour applications and wave forecasting rather than process-oriented, open-ocean dynamics. At the global scale, the GLORYS reanalysis \citep{Lellouche_2021} provides ocean state estimates, while the regional IBI model \citep{Sotillo_2015} has its domain boundaries too close to the archipelago to properly study eddy generation dynamics. 
+In a more operational context, the Spanish Public State Port Agency runs the \textit{Meteorological and Oceanographic Support System of the Port Authority} system \citep[SAMOA,][]{Sotillo_2019}, a set of high-resolution ROMS-based models, nested into the IBI model, with a horizontal resolution below 100~m $\times$ 100~m. SAMOA's focus is on harbour applications and wave forecasting, rather than on process-oriented, open-ocean dynamics. 
 
-A key aspect of the modeling effort lies in the atmosphering forcing: it can be applied as climatological (i.e. long-term averages) or inter-annual fields obtained from model re-analysis, for instance ERA5 reanalysis fields \citep{Hersbach_2020}. Another possibility is to deploy a regional model such as the \textit{Weather Research and Forecasting} model \citep[WRF,][]{Skamarock2019}, which can be used to force the model offline (i.e., using pre-computed atmospheric data) or through a model coupler (synchronize and exchange data between different numerical models). The \textit{Thermal FeedBack} (impact of ocean surface temperature gradients on the wind stress) and the \textit{Current FeedBack} (effect of surface currents on the wind stress) both impact the submesoscale dynamics \citep[e.g.,][]{Renault_2024} and require a coupling to be studied.
+\begin{table}
+\renewcommand{\arraystretch}{0.8}
+\caption{Summary of the main models in the Canary Current Upwelling System.\label{tab:models}}
+\begin{tabular}{lcll}
+\toprule
+Model 		& Resolution 	& Domain								& Limitation for this project	\\
+\midrule
+GLORYS		& 1/12°$\times$1/12°		& Global 								& Spatial resolution			\\
+IBI			& 1/36°$\times$1/36°		& North-East Atlantic Ocean  			& Spatial extent				\\
+CanBas4		& 4~km$\times$4~km			& Canary Islands						& Climatological forcing		\\
+SAMOA		& 350~m$\times$350~m		& Spanish harbours						& Spatial extent 				\\
+\bottomrule
+\end{tabular}
+\end{table}
 
+The conclusion is that there is no existing configuration covering CanCUS that performs model simulations with inter-annual forcing at the submesoscale. The present project addresses that gap by proposing by the implementation of a high-resolution model in nested domains around the Canary Islands.
 
 \subsection{Research project}
 
 To resolve submesoscale dynamics, such as the frontal and symmetric instabilities that develop at filament edges or in the wake of the islands, the CROCO \citep[Coastal and Regional Ocean COmmunity model;][]{CROCOmodel,MARCHESIELLO2021} model will be implemented in a domain encompassing the Canary Islands and the coastal upwelling. CROCO is an evolution of the well-established ROMS-AGRIF framework \citep{Debreu_2012}. 
 
 Besides these characteristics, two key technical advantages justify the choice of this model:
-\begin{enumerate}
-\item Its online, two-way nesting capability through the AGRIF \citep[Adaptive grid refinement in Fortran;][]{Debreu_2008} module, which allows the high-resolution child grid to feed information back to the coarser parent grid.
-\item It is one of the few current models that offer the non-hydrostatic capability (see review by Fox-Kemper et al., 2019), needed in motions with a strong vertical component. 
+\begin{enumerate}[wide, labelwidth=!, labelindent=0pt]
+
+\item Its online, two-way nesting capability through the \textit{Adaptive grid refinement in Fortran} module \citep[AGRIF,][]{Debreu_2008}, which allows the high-resolution child grid to feed information back to the coarser parent grid.
+\item Unlike most ocean models, which assume vertical pressure and gravity are always in balance, an approximation valid at large scales, CROCO offers the possibility to perform non-hydrostatic simulations, resolving the full vertical dynamics of the flow.
 \end{enumerate}
 
 The code is open-source, community-driven, and optimised for high-performance computing, inline with our commitment to open science (See section on Open Science).
 
 Previous experience with ROMS within the GHER team significantly reduces the initial learning curve associated with model setup. The required input files (grids, initial conditions, boundary conditions, atmospheric forcing) will be prepared using the CROCO Pytools \citep{CROCO_PYTOOLS}.
 
-The model will be forced at its lateral boundaries using the GLORYS global reanalysis \citep{Lellouche2018}, preferred over the regional IBI model despite its coarser resolution: IBI struggles to reproduce fine-scale features, for instance the eddies generated south of the islands. Moreover, its domain boundaries lie too close to the study area to properly capture eddy generation and propagation. Atmospheric forcing will use ERA5 reanalysis fields \citep{Hersbach_2020}, produced by the ECMWF and the Copernicus Climate Change Service. Even if the spatial resolution of ERA5 is limited (0.25° by 0.25°), it is sufficient to represent extreme wind events (e.g., storms Theresa and Hermione) that trigger the frontal and symmetric instabilities. 
+The model will be forced at its lateral boundaries using the GLORYS global reanalysis, preferred over the regional IBI model despite its coarser resolution: IBI's domain boundaries lie too close to the study area to properly capture eddy generation and propagation. Atmospheric forcing will use ERA5 reanalysis fields \citep{Hersbach_2020}, produced by the ECMWF and the Copernicus Climate Change Service. Even if the spatial resolution of ERA5 is limited (0.25° $\times$ 0.25°), it is sufficient to represent extreme wind events (e.g., storms Therese and Hermine) that trigger the frontal and symmetric instabilities. 
 
-The project is structured into four work packages (\wpone–\wpfour), detailed in Section~\ref{sec:workpackages}. Briefly, \wpone~covers model deployment on both a local workstation and the NIC5 supercomputer; \wptwo~focuses on systematic validation against observational and reanalysis datasets; \wpthree~investigates the ocean response to extreme meteorological events and episodic river runoff; and \wpfour~coordinates dissemination and open-science activities throughout the project.
-
-To analyse the model outputs, several diagnostics will be employed across \wptwo~and \wpthree. Sea surface temperature will provide a first-order picture of air-sea interactions and coastal upwelling patterns. Mixed layer depth will serve as an integrative variable summarising the combined effect of atmospheric forcing and ocean stratification. Eddy detection and tracking using the \texttt{py-eddy-tracker} algorithm \citep{Mason_2014,DELEPOULLE2022} will be applied consistently across GLORYS, IBI, AVISO altimetry data, and the model outputs.
-
-At the submesocale, diagnostics will include:
-\begin{itemize}
-\item The vertical velocity $w$: spatial distribution and its probability density function (PDF) to characterise its intensity and asymmetry.
-\item The relative vorticity $\zeta = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}$, which measures the local rotation: at the submesoscale, the relative vorticity normalised by the Coriolis frequency is larger than 1 and the flow is dominated by intense cyclonic structures.
-\item The horizontal strain $\alpha = \sqrt{\left(\frac{\partial u}{\partial x} - \frac{\partial v}{\partial y}\right)^2 + \left(\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right)^2}$, which measures the rate of stretching and shearing. Large values of $\alpha$ are expected to appear at eddy peripheries and filament edges.
+A tentative version of the nested domains is presented in Figure~\ref{fig:nesting}:\begin{itemize}
+\item The large domain $\mathcal{D}_1$, whose extension is inspired by the work of \citet{Mason_2011}, has the objective to properly reproduce the main circulation features in the region, especially the Azores Current and the coastal upwelling. It receives its boundary and initial conditions from GLORYS and has spatial resolution of 1/36°$\times$1/36°. 
+\item The intermediate domain $\mathcal{D}_2$, which covers the Canary Islands at a resolution three times finer than in $\mathcal{D}_1$, i.e. 1/108°$\times$1/108° (roughly 1~km$\times$1~km at that latitude), will receive its boundary conditions from $\mathcal{D}_1$ through a two-way nesting (i.e., the $\mathcal{D}_2$ solution is also fed back to $\mathcal{D}_1$). At this resolution, submesoscale features can be simulated by the model. 
+\item Finally, other higher-resolution domains, centred on single islands like $\mathcal{D}_3$ (La Palma) and $\mathcal{D}_4$ (Gran Canaria), will allow us to simulate the dynamics at around 300~m and further investigate the development of submesoscale instabilities in the island wake or near river plume during extreme events. The influence of episodic river run-off will be investigated with a focus on the \textit{Barranco de las Angustias} (western La Palma, domain $\mathcal{D}_3$). 
 \end{itemize}
 
-Particle tracking can be used to quantify subduction rates, cross-frontal exchange, and connectivity between the coastal upwelling zone and the open ocean. Subduction can be diagnosed simply by tracking particles that leave the mixed layer and descend into the thermocline.
+The simulations will be carried out for different periods according to the domain: 10-20 years in $\mathcal{D}_2$, hence providing a sufficiently long time series to study the evolution of the system and compute diagnostics such as the quantity and propagation of eddies or statistics on marine heatwaves. In $\mathcal{D}_3$ and $\mathcal{D}_4$, the simulations will be run for a few months before and after extreme meteorological events.
 
+\begin{figure}[h]
+\centering
+\parbox{.65\textwidth}{
+\includegraphics[width=.625\textwidth]{../figures/CROCO_domains.png}
+}\parbox{.35\textwidth}{
+\caption{Model grids and bathymetry for the simulation of submesoscale dynamics in the CanCUS. \\Grid sizes are: \\884$\times$800 for $\mathcal{D}_1$, 702$\times$606 for $\mathcal{D}_2$,\\
+240$\times$240 for $\mathcal{D}_3$, 288$\times$360 for $\mathcal{D}_4$.\label{fig:nesting}}
+}
+\end{figure}
 
+A key aspect of the modelling effort lies in the atmospheric forcing: it can be applied as climatological (i.e. long-term averages) or inter-annual fields obtained from model re-analysis, for instance ERA5 reanalysis fields \citep{Hersbach_2020}. Another possibility is to deploy a regional model such as the \textit{Weather Research and Forecasting} model \citep[WRF,][]{Skamarock2019}, which can be used to force the model offline (i.e., using pre-computed atmospheric data) or through a model coupler, which manages the synchronization and exchange of information between different numerical models). The \textit{Thermal FeedBack} (impact of ocean surface temperature gradients on the wind stress) and the \textit{Current FeedBack} (effect of surface currents on the wind stress) both impact the submesoscale dynamics \citep[e.g.,][]{Renault_2024} and require a coupling to be studied.
+
+The model outputs will be systematically evaluated against observational and reanalysis datasets to verify that the model faithfully reproduces the known oceanographic structures of the region:
+\begin{description}
+
+\item[Reanalysis products:] large-scale features such as the coastal upwelling and boundary currents
+must be consistent with the coarser-resolution reference fields used to force the model. 
+\item[Remote-sensing data:] high-resolution sea surface temperature fields provide a first-order picture of air-sea interactions and mesoscale structures (e.g., eddies, fronts and filaments). Ocean color images are also available from the Copernicus Marine Service at a 100~m $\times$ 100~m resolution in the coastal areas \citep{chloro2026}, including the islands. Sea surface height from SWOT mission can also be exploited for the validation of small-scale features. 
+\item[In situ observations:] hydrographic profiles and autonomous sensor data are used to validate subsurface fields, with particular attention to the mixed-layer depth. High-resolution data from gliders are particularly valuable to perform comparison at submesoscale. 
+
+\end{description}
+
+The project structure, detailed in Section~\ref{sec:workpackages}, is divided into four work packages. Briefly, \wpone~covers model deployment on both a local workstation and the NIC5 supercomputer; \wptwo~focuses on systematic validation against observational and reanalysis datasets; \wpthree~investigates the ocean response to extreme meteorological events and episodic river runoff; and \wpfour~coordinates dissemination and open-science activities throughout the project.
+
+To analyse the model outputs, several diagnostics will be employed across \wptwo~and \wpthree. Mixed layer depth will serve as an integrative variable summarising the combined effect of atmospheric forcing and ocean stratification. Eddy detection and tracking using the \texttt{py-eddy-tracker} algorithm \citep{Mason_2014} will be applied consistently across GLORYS, IBI, AVISO altimetry data, and the model outputs. Mesoscale eddies play a central role in redistributing heat, freshwater and nutrients; their correct representation in the model is therefore a prerequisite for the subsequent simulations.
+
+At the submesoscale, specific diagnostics will include:
+\begin{itemize}
+\item The vertical component velocity: spatial distribution and its probability density function (PDF) to characterise its intensity and asymmetry.
+\item The vorticity, which measures the local rotation of a water parcel. At the submesoscale, the relative vorticity normalised by the Coriolis frequency is larger than 1 and the flow is dominated by intense cyclonic structures.
+\item The horizontal strain, which measures the rate of stretching and shearing. Large values of $\alpha$ are expected to appear at eddy peripheries and filament edges.
+\end{itemize}
+
+Other types of diagnostic will be explored, for instance the use of self-organising maps to define oceanographic provinces based on the previously computed diagnostics, with the goal to characterise regions according to their dominant submesoscale process.
+
+Particle tracking can be used to quantify subduction rates, cross-frontal exchange, and connectivity between the coastal upwelling zone and the open ocean. Subduction can be diagnosed simply by tracking particles that leave the mixed layer (uppermost layer where turbulent mixing occur and characterised by an almost uniform density) and descend into the \textit{thermocline} (transition layer separating the warmer surface water from the cold, dense deep water below).
+
+\subsubsection{Risk \& feasibility}
+
+Preliminary tests with CROCO have been made on different machines to ensure that the computation times are not prohibitive. The non-hydrostatic runs at 300~m are expected to be more costly, due to the time-stepping necessary to solve the Navier-Stokes equations. This will be mitigated by performing relatively short (a few months) simulations in the smaller domains. 
+
+The availability of observations for the validation of the small-scale processes is also a risk, yet glider datasets seem available if we refer to Figure~\ref{fig:insitu}. For the simulations involving river run-off, it is also probable that no observational data are available. This could be solved by performing a sensitivity analysis: a near-zero baseline discharge of (\qty{0.1}{\cubic\meter\per\second}) will be compared against flash-flood scenarios (\qty{100}{\cubic\meter\per\second} - \qty{1000}{\cubic\meter\per\second}). Each event will be parameterised as a short pulse reaching a prescribed maximum before decaying to zero within 24~hours, with appropriate salinity ($\approx$ 0~psu) and temperature (lower than the sea water temperature) assigned to the riverine input.
 
 \subsection{Work plan\label{sec:workpackages}}
 
 The project is organised into four work packages: three sequential and one transversal.
-
-
 \begin{figure}[h]
 \centering
 \begin{tikzpicture}[
@@ -143,15 +201,15 @@ The project is organised into four work packages: three sequential and one trans
 
 %% Sequential WPs
 \node[wpbox, fill=teal!15,   draw=teal!60]   (wp1) at (0,0)
-  {\textbf{WP1}\\Model deployment};
+  {\textbf{WP1}\\Model deployment\\Y1};
 
 \node[wpbox, fill=violet!12, draw=violet!50,
       right=1.2cm of wp1] (wp2)
-  {\textbf{WP2}\\Model validation};
+  {\textbf{WP2}\\Model validation\\Y2-Y3};
 
 \node[wpbox, fill=orange!15, draw=orange!60,
       right=1.2cm of wp2] (wp3)
-  {\textbf{WP3}\\Extreme events};
+  {\textbf{WP3}\\Extreme events\\Y3-Y4};
 
 %% Sequential arrows
 \draw[arr] ([yshift=3pt]wp1.east)  -- ([yshift=3pt]wp2.west);
@@ -168,7 +226,7 @@ The project is organised into four work packages: three sequential and one trans
         text width=12.6cm,
         below=1cm of wp2,
         dashed] (wp4)
-    {\textbf{WP4\qquad Dissemination \& publications}};
+    {\textbf{WP4\qquad Dissemination \& publications\\Y1-Y4}};
 \end{scope}
 
 %% Dashed arrows from WPs down to WP4
@@ -179,20 +237,15 @@ The project is organised into four work packages: three sequential and one trans
 \end{tikzpicture}
 \end{figure}
 
-{\bf\wpone~Model deployment.} The CROCO ocean model will be compiled and made operational on both a local workstation and on the NIC5 supercomputer of the CÉCI consortium. This encompasses downloading and compiling the code with MPI support, and . Simulations will be carried out in a set of nested domains, targeting approximately 1~km around the Canary Islands archipelago.
+{\bf\wpone~Model deployment.} The CROCO ocean model will be compiled and made operational on both a workstation (for quick tests) and on a supercomputer of the CÉCI consortium (NIC5 or Lemaitre4, suitable for MPI jobs). This encompasses downloading and compiling the code with MPI support, preparing the necessary input files (initial and boundary conditions, atmospheric forcing) and set the parameter values. Simulations will be carried out in a set of nested domains (Figure~\ref{fig:nesting}), targeting approximately 1~km around the Canary Islands archipelago and 300~m around individual islands.
 
-{\bf\wptwo~Model validation.} The outputs from \wpone\,will be systematically evaluated against multiple observational and reanalysis datasets to verify that the model faithfully reproduces the known oceanographic structures of the region:\begin{itemize}
-    \item Reanalysis products: large-scale features such as the coastal upwelling and boundary currents must be consistent with the coarser-resolution reference fields used to force the model.
-    \item Satellite sea surface temperature: high-resolution thermal imagery enables the evaluation of mesoscale structures (e.g., eddies, fronts and filaments) at the ocean surface.
-    \item In situ observations: hydrographic profiles and autonomous sensor data are used to validate subsurface fields, with particular attention to the mixed-layer depth, a key variable for air-sea exchanges.
-\end{itemize}
-An additional validation metric is eddy detection and tracking using the \texttt{py-eddy-tracker} algorithm \citep{Mason_2014,DELEPOULLE2022}. Mesoscale eddies play a central role in redistributing heat, freshwater and nutrients; their correct representation in the model is therefore a prerequisite for the subsequent simulations.
+{\bf\wptwo~Model validation.} The outputs from \wpone\,will be compared with other datasets including model re-analysis, remote-sensing data and in situ observations.
 
-{\bf\wpthree~Simulations of extreme events and river runoff.} Building on the validated configuration from \wptwo, this WP focuses on extreme meteorological events characterised by strong winds and intense precipitation. A key case study is \textit{Tropical Storm Delta} (November 2005), which caused an estimated €312 million in damage across the archipelago with sustained winds reaching 110~km/h. 
+{\bf\wpthree~Simulations of extreme events and river runoff.} Building on the validated configuration from \wptwo, this WP focuses on extreme meteorological events characterised by strong winds and intense precipitation. 
 
-The influence of episodic river runoff will be investigated with a focus on the \textit{Barranco de las Angustias} (western La Palma). Given the absence of observational data, a sensitivity analysis approach will be adopted: a near-zero baseline discharge of (\qty{0.1}{\cubic\meter\per\second}) will be compared against flash-flood scenarios (\qty{100}{\cubic\meter\per\second} - \qty{1000}{\cubic\meter\per\second}). Each event will be parameterised as a short pulse reaching a prescribed maximum before decaying to zero within 24~hours, with appropriate salinity (close to 0~psu) and temperature (lower than the sea water temperature) assigned to the riverine input.
+{\bf\wpfour~Dissemination and publications.} This transversal WP coordinates all communication and dissemination activities throughout the project. Scientific results will be submitted to peer-reviewed international journals. Model outputs will be made publicly accessible via a Thredds Data Server (or equivalent), enabling the wider research community to download and subset fields of interest by region or variable. 
 
-{\bf\wpfour~Dissemination and publications.} This transversal WP coordinates all communication and dissemination activities throughout the project. Scientific results will be submitted to peer-reviewed international journals. Model outputs will be made publicly accessible via a Thredds Data Server (or equivalent), enabling the wider research community to download and subset fields of interest by region or variable. To lower the barrier to reuse, the datasets will be accompanied by Jupyter notebooks demonstrating standard operations such as spatial sub-setting, variable extraction, and computation of common diagnostics (e.g.\ monthly means, mixed-layer depth). This commitment to open science ensures that the data and tools produced by the project remain a lasting resource beyond its formal duration.
+To lower the barrier to reuse, the datasets will be accompanied by Jupyter notebooks demonstrating standard operations such as spatial sub-setting, variable extraction, and computation of common diagnostics (e.g.\ monthly means, mixed-layer depth). This commitment to open science ensures that the data and tools produced by the project remain a lasting resource beyond its formal duration.
 
 
 %\printbibliography
