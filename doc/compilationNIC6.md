@@ -15,3 +15,13 @@ wget https://gitlab.inria.fr/croco-ocean/croco/-/archive/v2.1.3/croco-v2.1.3.tar
 cd /home/ulg/gher/ctroupin/croco-v2.1.3/OCEAN
 ``` 
 
+## Get Python toolbox
+
+```bash
+wget https://gitlab.inria.fr/croco-ocean/croco_pytools/-/archive/v2.0.6/croco_pytools-v2.0.6.tar.gz
+```
+
+In `jobcomp`: ensure that the path to the source code is correct
+```bash
+SOURCE1=${HOME}/croco-v2.1.3/OCEAN
+``` 
