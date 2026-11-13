@@ -56,7 +56,7 @@ __Notes:__
 To test the run time we set up an experiment with only 5 time steps, no nesting, and no output file writing. There is still a short delay before the main time stepping, but it can be neglected for a normal run.
 
 | NP_XI | NP_ETA | Time (s) `NIC5` | Time (s) `NIC5` gfortran      |  Time (s) `Lemaitre4`  | Comment  |
-|-------|:------:|-----------------|        | ------------|----------|
+|-------|:------:|-----------------|------- | ------------|----------|
 | 1     | 1      | 218             |        |             |   |
 | 2     | 1      | 103             |        |             |   |
 | 1     | 2      | 92              |        |             |   |
