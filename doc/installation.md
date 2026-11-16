@@ -7,7 +7,9 @@ This document aims to summary the different steps to install and compile the `CR
 ### Code download
 
 The code is obtained from the Gitlab repository: https://www.croco-ocean.org/download/.     
-The tested version is `v2.1.2`, released on November 18, 2025.      
+The tested versions are
+- [x] `v2.1.2`, released on November 18, 2025. 
+- [x] `v2.1.3`, released in April 2026.
 
 ### Tooolbox installation
 
