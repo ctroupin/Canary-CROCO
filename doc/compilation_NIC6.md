@@ -54,6 +54,12 @@ module load netCDF-Fortran/4.6.2-gompi-2025b
 
 ## Compile the CROCO code
 
+Ensure that in `jobcomp`, the path to the source code is correct:
+```bash
+SOURCE1=${HOME}/croco-v2.1.3/OCEAN
+```
+
+
 ```bash
 cd /home/ulg/gher/ctroupin/croco-v2.1.3/OCEAN
 ./jobcomp
