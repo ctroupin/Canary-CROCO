@@ -195,7 +195,15 @@ To this end we use the [CROCO toolbox](https://croco-ocean.gitlabpages.inria.fr/
 ### Grid file
 
 1. Edit the file `grid_neatlantic.ini`: this file contains the spatial definition of the grid, but also paths to the bathymetry and the coastline;
-2. Run the notebook `nb_make_grid.ipynb` or the script ``nb_make_grid.jl`. 
+2. Run the notebook `nb_make_grid.ipynb` or the script ``nb_make_grid.jl`.
+
+### Nesting
+
+We use the notebook `nb_make_grid_zoom.ipynb`
+```
+./make_grid.py grid_zoom_new.ini
+```
+where the file `grid_zoom_new.ini` contains the definition of the new, nested grid.
 
 ### Initial conditions
 
@@ -229,32 +237,37 @@ agrif_level = 2
 > [!WARNING]
 > Reminder: don't forget to activate the `croco_pyenv` before running the different scripts.
 
-#### Boundary conditions
+### Boundary conditions
 
-The file `ibc.ini` has been edited in the previous step, hence the boundary conditions are created by runing `python make_bry.py ibc.ini`
+The file `ibc.ini` has been edited in the previous step, hence the boundary conditions are created by runing 
+```bash
+`python make_bry.py ibc.ini`
+```
+The command is only run for the outermost (parent) domain, since for the child domains, the boundary conditions are extracted by the the nesting procedure.
 
-#### Forcing
+### Forcing
 
-No forcing files are generated but files storing atmospheric variables have to be downloaded.
+No forcing files are directly generated, but files storing atmospheric variables have to be downloaded.
 
 1. Edit the file `download_era5.ini`
 2. Run `python download_era5.py download_era5.ini`
 
 ## Running the model
 
+We show examples of scripts run on different machines.
+
+### NIC5
+
 ```bash
 #!/bin/bash
 # Submission script for NIC5
-#SBATCH --job-name=CROCO-NEAtlantic
+#SBATCH --job-name=CROCO
 #SBATCH --time=01:01:00 # hh:mm:ss
 #
 #SBATCH --ntasks=32
 #SBATCH --nodes=1
 #SBATCH --mem-per-cpu=1000 # megabytes
 #SBATCH --partition=batch
-#
-#SBATCH --mail-user=ctroupin@uliege.be
-#SBATCH --mail-type=ALL
 
 module --force purge
 module load releases/2023b
@@ -268,12 +281,25 @@ cd /home/ulg/gher/ctroupin/CROCO_Canary/croco-v2.1.2/OCEAN/
 srun --mpi=pmi2 croco_nea crocoNIC5_NEA_32.in
 ```
 
-## Nesting
+### NIC6
 
-We use the notebook `nb_make_grid_zoom.ipynb`
-```
-./make_grid.py grid_zoom_new.ini
-./make_grid.py ibc_zoom_agrif_nea.in
+```bash
+#!/bin/bash
+# Submission script for NIC6
+#SBATCH --job-name=CROCO-GC-Therese
+#SBATCH --time=00:40:00
+#
+#SBATCH --ntasks=32
+#SBATCH --mem-per-cpu=1000 # megabytes
+#SBATCH --partition=batch
+
+module purge
+module load releases/2025b
+module load netCDF/4.9.3-gompi-2025b
+module load netCDF-Fortran/4.6.2-gompi-2025b
+
+cd /home/ulg/gher/ctroupin/croco-v2.1.3/OCEAN
+srun croco croco.in
 ```
 
 ## Result processing
