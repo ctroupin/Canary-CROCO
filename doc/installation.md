@@ -180,24 +180,24 @@ if [[ $FC == ifort || $FC == ifx ]] ; then
 
 The `jobcomp` execution lasts around 1 minute (2 minutes when AGRIF is enabled) and create an executable `croco` in the same directory.
 
-## CROCO input files
+## Preparing CROCO input files
 
 For our application we will create files storing:
 1. the grid, 
 2. the initial conditions and 
 3. the boundary conditions.
 
-To this end we use the [CROCO toolbox](https://croco-ocean.gitlabpages.inria.fr/croco_pytools/index.html) in Python. 
+To this end we use the [CROCO toolbox](https://croco-ocean.gitlabpages.inria.fr/croco_pytools/index.html) in Python, the installation was described in a previous section. 
 
 > [!NOTE]
 > The toolbox doesn't have the possibility to create the forcing file, but it uses atmospheric state variables to compute the fluxes _online_. This means that no forcing files are created, but atmospheric variables are read at each time step and used to compute the fluxes. 
 
-#### Grid file
+### Grid file
 
-1. Edit the file `grid_neatlantic.ini`; this file contains the spatial definition of the grid, but also paths to the bathymetry and the coastline;
+1. Edit the file `grid_neatlantic.ini`: this file contains the spatial definition of the grid, but also paths to the bathymetry and the coastline;
 2. Run the notebook `nb_make_grid.ipynb` or the script ``nb_make_grid.jl`. 
 
-#### Initial conditions
+### Initial conditions
 
 Before the extraction of the initial and boundary conditions, it is necessary to have a numerical model outputs at our disposal. The CROCO Python tools provides scripts to download from:
 - HYCOM (script `download_hycom.py`)
@@ -207,7 +207,21 @@ The procedure is as follows:
 1. Edit `download_mercator.ini` to specify the period of interest and the path to the grid file,
 2. Run `python download_mercator.py`,
 3. Edit `ibc.ini`
-4. Run `python make_ini.py ibc.ini`
+4. Run `python make_ini.py ibc.ini`.
+
+If you have several nested domain, the initial condition extraction shall be repeated for each domain, for instance:
+```bash
+python make_ini.py ibc_nea_therese.ini
+python make_ini.py ibc_nea_therese_zoom.ini
+python make_ini.py ibc_nea_therese_zoom2.ini
+```
+with the corresponding _zoom options_, for instance:
+```bash
+[Zoom_Options]
+is_zoom = True
+is_agrif = True
+agrif_level = 2
+```
 
 > [!NOTE]
 > This step implies the interpolation of the GLORYS model on the CROCO grid and can take some time. 
