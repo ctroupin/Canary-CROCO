@@ -34,7 +34,7 @@ ncks -v temp croco_canary_avg.00085.nc temp_croco_canary_avg.00085.nc
 ncks -v temp -d s_rho,-1 croco_canary_avg.00085.nc.1 ok.nc
 ```
 
-All this is packed in the script [../src/extract_surface_temp.sh](extract_surface_temp.sh).
+All this is packed in the script [extract_surface_temp.sh](../src/extract_surface_temp.sh).
 
 ## Create animation
 
