@@ -229,10 +229,7 @@ with the corresponding _zoom options_, for instance:
 is_zoom = True
 is_agrif = True
 agrif_level = 2
-```
-
-> [!NOTE]
-> This step implies the interpolation of the GLORYS model on the CROCO grid and can take some time. 
+``` 
 
 > [!WARNING]
 > Reminder: don't forget to activate the `croco_pyenv` before running the different scripts.
@@ -241,9 +238,12 @@ agrif_level = 2
 
 The file `ibc.ini` has been edited in the previous step, hence the boundary conditions are created by runing 
 ```bash
-`python make_bry.py ibc.ini`
+python make_bry.py ibc.ini
 ```
 The command is only run for the outermost (parent) domain, since for the child domains, the boundary conditions are extracted by the the nesting procedure.
+
+> [!NOTE]
+> This step implies the interpolation of the GLORYS model on the CROCO grid and can take some time. For instance for the creation of boundary conditions for 8 months, it took 4370.7930 seconds.
 
 ### Forcing
 
