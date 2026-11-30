@@ -609,3 +609,10 @@ gmake: *** [Makedefs:33: OBSTRUCTIONS1DV.o] Error 1
 ### Solution
 
 Switching back to the usual compilation flags solved the issue.
+
+## Model blowup
+
+
+```
+Maximum grid stiffness ratios:   rx0 =  0.20178880811432853      rx1 =   12.045253460938357
+```
