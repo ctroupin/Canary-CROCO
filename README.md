@@ -2,6 +2,12 @@
 
 Implementation of the [CROCO](https://www.croco-ocean.org/) numerical model around the Canary Islands.
 
+## Example of results
+
+The animations show the evolution of the sea surface temperature in different domains and for different periods.
+
+https://github.com/user-attachments/assets/730a3e96-c0ba-4841-82a9-dba9f6894265
+
 https://github.com/user-attachments/assets/36518d5f-7ee1-41b5-93d8-0112c2ded293
 
 https://github.com/user-attachments/assets/6e2a5ea0-f959-456b-a4b5-331d060250ec
